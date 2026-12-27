@@ -1,0 +1,53 @@
+---
+import '@fontsource/atkinson-hyperlegible-next/400.css';
+import '@fontsource/atkinson-hyperlegible-next/700.css';
+import '../styles/global.css';
+import { homeFor, hrefFor, NAV_ITEMS, type Locale, type NavId } from '../data/nav';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  current?: NavId;
+  notFound?: boolean;
+}
+
+const { locale, title, current, notFound = false } = Astro.props;
+const other: Locale = locale === 'de' ? 'en' : 'de';
+const path = (l: Locale) => (current ? hrefFor(current, l) : homeFor(l));
+const de = locale === 'de';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Solange Mock-Inhalte online sein könnten: nicht indexieren. */}
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    {!notFound && <link rel="alternate" hreflang={locale} href={path(locale)} />}
+    {!notFound && <link rel="alternate" hreflang={other} href={path(other)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{de ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+    <div class="page">
+      <header class="site-header">
+        {current || notFound ? <a href={homeFor(locale)}>{de ? 'Startseite' : 'Home'}</a> : <span>Portfolio</span>}
+        {(current || notFound) && (
+          <nav aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
+            <ul>
+              {NAV_ITEMS.map(({ id, label }) => (
+                <li><a href={hrefFor(id, locale)} aria-current={id === current ? 'page' : undefined}>{label[locale]}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <a href={path(other)} hreflang={other} lang={other}>{other === 'en' ? 'English' : 'Deutsch'}</a>
+      </header>
+      <main id="content">
+        {!notFound && <p class="placeholder-note">{de ? 'Platzhalterinhalt: Alle Texte sind Mock-Daten.' : 'Placeholder content: all text is mock data.'}</p>}
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

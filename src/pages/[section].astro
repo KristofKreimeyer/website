@@ -1,0 +1,12 @@
+---
+import Section from '../components/Section.astro';
+import { NAV_ITEMS } from '../data/nav';
+
+export function getStaticPaths() {
+  return NAV_ITEMS.map(({ id }) => ({ params: { section: id }, props: { id } }));
+}
+
+const { id } = Astro.props;
+---
+
+<Section locale="de" id={id} />

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SceneNav } from './scene-nav/SceneNav';
+import type { Locale } from '../data/nav';
+
+const { locale } = Astro.props as { locale: Locale };
+const de = locale === 'de';
+---
+
+<Base locale={locale} title="Portfolio">
+  <div class="home">
+    <div class="intro">
+      <h1>{de ? 'Name Platzhalter' : 'Name placeholder'}</h1>
+      <p>{de ? 'Ein Satz zu Barrierefreiheit, React und TypeScript.' : 'One sentence about accessibility, React and TypeScript.'}</p>
+    </div>
+    <SceneNav locale={locale} client:load />
+  </div>
+</Base>

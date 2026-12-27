@@ -1,0 +1,55 @@
+:root {
+  /* Primitives */
+  --n0: #ffffff; --n50: #f4f6f7; --n100: #e8ecee; --n300: #b9c2c7; --n400: #8a969d; --n500: #69767e;
+  --n600: #48535b; --n800: #252e34; --n900: #171e23; --n950: #0f1418;
+  --p200: #a9dbe3; --p300: #7cc5d1; --p700: #0d5663; --p800: #0a434e;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-size-small: clamp(0.9375rem, 0.913rem + 0.1087vw, 1rem);
+  --font-size-body: clamp(1.0625rem, 1.0136rem + 0.2174vw, 1.1875rem);
+  --font-size-h2: clamp(1.4375rem, 1.2174rem + 0.9783vw, 2rem);
+  --font-size-h1: clamp(1.875rem, 1.4348rem + 1.9565vw, 3rem);
+
+  /* Semantic: Light */
+  color-scheme: light dark;
+  --color-bg: var(--n50);
+  --color-surface: var(--n0);
+  --color-text: var(--n900);
+  --color-text-muted: var(--n600);
+  --color-link: var(--p800);
+  --color-border-strong: var(--n500);
+  --color-border-subtle: var(--n100);
+  --color-focus: var(--p700);
+  --scene-static: var(--n100);
+  --scene-object: var(--n300);
+  --scene-object-active: var(--p700);
+  --scene-edge: var(--n500);
+
+  /* Component */
+  --nav-link-color: var(--color-link);
+  --nav-link-marker-active: var(--color-link);
+  --nav-link-min-block-size: 2.75rem;
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-ring-offset: 2px;
+  --scene-aspect-ratio: 4 / 3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--n950);
+    --color-surface: var(--n900);
+    --color-text: var(--n100);
+    --color-text-muted: var(--n300);
+    --color-link: var(--p200);
+    --color-border-subtle: var(--n800);
+    --color-focus: var(--p300);
+    --scene-static: var(--n800);
+    --scene-object: var(--n600);
+    --scene-object-active: var(--p300);
+    --scene-edge: var(--n400);
+  }
+}
