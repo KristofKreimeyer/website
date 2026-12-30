@@ -1,0 +1,52 @@
+/* Filament-Regal: Klickflächen über den gezeichneten Spulen (Radiogruppe mit echten Radio-Knöpfen). */
+.shelf-layer { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); container-type: size; pointer-events: none; z-index: 2; }
+.shelf { position: absolute; inset: 0; }
+.spool, .shelf-zoom {
+  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+  position: absolute; left: calc(50% + var(--sx) * var(--u)); top: calc(50% + var(--sy) * var(--u));
+  transform: translate(-50%, -50%);
+}
+.spool { width: min(max(calc(var(--sw) * var(--u)), 1.5rem), calc(0.325 * var(--u))); height: max(calc(var(--sh) * var(--u)), 1.5rem); pointer-events: auto; cursor: pointer; border-radius: 0.3rem; }
+.spool input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.spool:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; }
+.shelf[data-passive] .spool { pointer-events: none; }
+.shelf-zoom { width: calc(3.6 * var(--u)); height: calc(0.9 * var(--u)); padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: zoom-in; }
+.stage[data-zoomed] { pointer-events: none; }
+.shelf-layer[data-zoomed] .spool { width: calc(var(--sw) * var(--u)); }
+.objects[data-hidden] { visibility: hidden; }
+/* Überschrift bleibt im Zugänglichkeitsbaum (h1), nur nicht sichtbar. */
+.intro[data-hidden] { opacity: 0; pointer-events: none; }
+.shelf-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-top: 2px solid var(--color-border-strong);
+}
+.shelf-bar button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  font: inherit;
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+/* Mobil: die Szene läuft randlos über die ganze Breite und ist leicht größer als der Bildschirm (der leere Rand des isometrischen Bildes wird abgeschnitten). */
+@media (max-width: 51.99rem) {
+  .home { overflow: clip; margin-inline: calc(-1 * var(--space-4)); grid-template-columns: minmax(0, 1fr); }
+  .intro, .motion-toggle { margin-inline: var(--space-4); }
+  .stage, .shelf-layer, .objects, .share-layer { width: 110%; justify-self: center; }
+  .obj { width: max(calc(var(--ow) * var(--u)), var(--min-small, 2.75rem)); height: max(calc(var(--oh) * var(--u)), var(--min-small, 2.75rem)); }
+}
+@media (min-width: 52rem) { .shelf-layer, .objects, .share-layer { position: absolute; inset: 0; aspect-ratio: auto; } }
+@media (prefers-reduced-motion: no-preference) { .stage, .shelf-layer { transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1); } }
+@media (forced-colors: active) { .spool:has(input:focus-visible) { outline-color: Highlight; } }

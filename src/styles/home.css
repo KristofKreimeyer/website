@@ -1,0 +1,12 @@
+/* Startseite: DOM-Reihenfolge = Lesereihenfolge (Intro, Navigation, Szene) */
+body.home-page { min-height: 100svh; background: radial-gradient(ellipse at 50% 45%, var(--home-glow) 0%, var(--color-bg) 58%, var(--home-edge) 100%) var(--color-bg); }
+.page--home { max-width: none; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: var(--space-5); }
+.page--home .site-header { margin-bottom: var(--space-3); }
+.page--home main { flex: 1; display: flex; flex-direction: column; }
+.home { flex: 1; display: grid; gap: var(--space-4); grid-template-areas: 'intro' 'stage' 'motion'; align-content: start; }
+.home astro-island { display: contents; }
+.intro { grid-area: intro; }
+.stage { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); }
+.stage > :not(.poster) { position: absolute !important; inset: 0; }
+.hint { display: none; }
+.wall-detail { display: none; }
