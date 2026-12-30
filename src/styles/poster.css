@@ -96,6 +96,118 @@
     transition: visibility 0s linear 300ms;
   }
 }
+/* Farbe je Ton aus den Palette-Tokens (statt `style`-Attribut an jeder der rund tausend Gruppen); Liste = `Tone` in diorama/types.ts. */
+.poster g[data-tone='dirt'] {
+  --tone: var(--scene-dirt);
+}
+.poster g[data-tone='grass'] {
+  --tone: var(--scene-grass);
+}
+.poster g[data-tone='wood'] {
+  --tone: var(--scene-wood);
+}
+.poster g[data-tone='metal'] {
+  --tone: var(--scene-metal);
+}
+.poster g[data-tone='screen'] {
+  --tone: var(--scene-screen);
+}
+.poster g[data-tone='book'] {
+  --tone: var(--scene-book);
+}
+.poster g[data-tone='cream'] {
+  --tone: var(--scene-cream);
+}
+.poster g[data-tone='chair'] {
+  --tone: var(--scene-chair);
+}
+.poster g[data-tone='cabinet'] {
+  --tone: var(--scene-cabinet);
+}
+.poster g[data-tone='accent'] {
+  --tone: var(--scene-accent);
+}
+.poster g[data-tone='lamp'] {
+  --tone: var(--scene-lamp);
+}
+.poster g[data-tone='leaf'] {
+  --tone: var(--scene-leaf);
+}
+.poster g[data-tone='leafDark'] {
+  --tone: var(--scene-leafDark);
+}
+.poster g[data-tone='screenLine'] {
+  --tone: var(--scene-screenLine);
+}
+.poster g[data-tone='fur'] {
+  --tone: var(--scene-fur);
+}
+.poster g[data-tone='furLight'] {
+  --tone: var(--scene-furLight);
+}
+.poster g[data-tone='ink'] {
+  --tone: var(--scene-ink);
+}
+.poster g[data-tone='plant'] {
+  --tone: var(--scene-plant);
+}
+.poster g[data-tone='white'] {
+  --tone: var(--scene-white);
+}
+.poster g[data-tone='inkLight'] {
+  --tone: var(--scene-inkLight);
+}
+.poster g[data-tone='keys'] {
+  --tone: var(--scene-keys);
+}
+.poster g[data-tone='checker'] {
+  --tone: var(--scene-checker);
+}
+.poster g[data-tone='plank'] {
+  --tone: var(--scene-plank);
+}
+.poster g[data-tone='plankLight'] {
+  --tone: var(--scene-plankLight);
+}
+.poster g[data-tone='plankDark'] {
+  --tone: var(--scene-plankDark);
+}
+.poster g[data-tone='plankMid'] {
+  --tone: var(--scene-plankMid);
+}
+.poster g[data-tone='rug'] {
+  --tone: var(--scene-rug);
+}
+.poster g[data-tone='rugLight'] {
+  --tone: var(--scene-rugLight);
+}
+.poster g[data-tone='furDark'] {
+  --tone: var(--scene-furDark);
+}
+.poster g[data-tone='rugAccent'] {
+  --tone: var(--scene-rugAccent);
+}
+.poster g[data-tone='pot'] {
+  --tone: var(--scene-pot);
+}
+.poster g[data-tone='frame'] {
+  --tone: var(--scene-frame);
+}
+.poster g[data-tone='art'] {
+  --tone: var(--scene-art);
+}
+.poster g[data-tone='shelf'] {
+  --tone: var(--scene-shelf);
+}
+.poster g[data-tone='leafLight'] {
+  --tone: var(--scene-leafLight);
+}
+.poster g[data-tone='hole'] {
+  --tone: var(--scene-ink);
+}
+.poster g[data-tone='flange'] {
+  --tone: var(--scene-inkLight);
+}
 .poster g[data-tone] {
   color: var(--tone);
 }

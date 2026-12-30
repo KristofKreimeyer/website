@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PARTS, hitbox, navBoxes, rng, type Box } from '../data/diorama';
 import { buildLlmsTxt } from '../data/llms';
@@ -125,5 +126,13 @@ describe('llms.txt', () => {
   it('enthält Kontakt und Repos aus SITE und endet mit Zeilenumbruch', () => {
     for (const v of [SITE.email, SITE.linkedin, SITE.github, SITE.repos.basketball, SITE.repos.console]) expect(txt).toContain(v);
     expect(txt.endsWith('\n')).toBe(true);
+  });
+});
+
+describe('Poster', () => {
+  it('hat für jeden Ton der Szene eine CSS-Regel mit Palettenfarbe', () => {
+    const css = readFileSync(new URL('../styles/poster.css', import.meta.url), 'utf8');
+    const tones = new Set(PARTS.flatMap((p) => p.boxes.map((b) => b.tone ?? p.tone)));
+    for (const tone of tones) expect(css, tone).toContain(`.poster g[data-tone='${tone}'] {\n  --tone: var(--scene-${tone});`);
   });
 });

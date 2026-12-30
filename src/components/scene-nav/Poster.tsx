@@ -92,7 +92,7 @@ export function Poster({
               const f = faces(b, offset);
               const tone = b.tone ?? part.tone;
               return (
-                <g key={i} data-tone={tone} style={{ '--tone': `var(--scene-${tone})` } as React.CSSProperties}>
+                <g key={i} data-tone={tone}>
                   <polygon className="face-top" points={f.top} />
                   <polygon className="face-front" points={f.front} />
                   <polygon className="face-side" points={f.side} />
@@ -109,9 +109,8 @@ export function Poster({
           <g key={spool.id} data-kind="spool" data-lit={lit || undefined}>
             {spool.boxes.map(({ box, role }, k) => {
               const f = faces(box, [0, active ? 0.1 : 0, 0]);
-              const tone = role === 'filament' ? spool.color : role === 'hole' ? 'var(--scene-ink)' : 'var(--scene-inkLight)';
               return (
-                <g key={k} style={{ '--tone': tone } as React.CSSProperties} data-tone={role}>
+                <g key={k} data-tone={role} {...(role === 'filament' ? { style: { '--tone': spool.color } as React.CSSProperties } : {})}>
                   <polygon className="face-top" points={f.top} />
                   <polygon className="face-front" points={f.front} />
                   <polygon className="face-side" points={f.side} />
