@@ -55,7 +55,7 @@ function onFirstInteractionOrLate(release: () => void): () => void {
 
 /** `pending`: noch unbekannt (der Poster bleibt unsichtbar, damit nichts aufblitzt); `no`: Poster als Ersatz zeigen. */
 /** `deferred`: Poster steht schon, die Szene wartet noch auf Eingabe oder Leerlauf (Mobilgeräte). */
-export type Render3d = 'pending' | 'yes' | 'no' | 'deferred';
+type Render3d = 'pending' | 'yes' | 'no' | 'deferred';
 
 export function useCanRender3d(): Render3d {
   const forcedColors = useMediaQuery('(forced-colors: active)');

@@ -1,7 +1,7 @@
 export type Locale = 'de' | 'en';
 export type NavId = 'about' | 'projects' | 'writing' | 'lab' | 'contact';
 
-export interface NavItem {
+interface NavItem {
   readonly id: NavId;
   readonly label: Readonly<Record<Locale, string>>;
 }

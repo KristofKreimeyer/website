@@ -33,7 +33,7 @@ export const SHELF_BOXES: readonly Box[] = [
   b([X0 + PITCH * (PALETTES.length - 1) + 0.05, BOARD_Y - 0.09, Z - 0.1], [0.05, 0.14, 0.1]),
 ];
 
-export type SpoolRole = 'flange' | 'filament' | 'hole';
+type SpoolRole = 'flange' | 'filament' | 'hole';
 export interface Spool {
   readonly id: string;
   readonly color: string;

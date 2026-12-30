@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useMemo } from 'react';
 import { PCFSoftShadowMap } from 'three';
-import { PARTS, SCENE_OFFSET } from '../../data/diorama';
+import { PARTS, SCENE_OFFSET, activeOffset, isPartActive } from '../../data/diorama';
 import { voxelize } from '../../data/voxelize';
 import type { NavId } from '../../data/nav';
 import { SPOOLS } from '../../data/shelf';
@@ -32,7 +32,7 @@ interface SceneProps {
 
 export default function Scene({ activeId, lift, shareActive, spoolActive, spoolHover, pulse, onPulseDone, animate, onReady, onContextLost }: SceneProps) {
   const colors = useSceneColors();
-  const voxels = useMemo(() => PARTS.map((p, i) => (p.smooth ? [] : voxelize(p.boxes, p.tone, i + 1))), []);
+  const voxels = useMemo(() => PARTS.map((p, i) => (p.kind === 'smooth' ? [] : voxelize(p.boxes, p.tone, i + 1))), []);
 
   return (
     <Canvas
@@ -85,14 +85,13 @@ export default function Scene({ activeId, lift, shareActive, spoolActive, spoolH
           />
         ))}
         {PARTS.map((part, index) => {
-          const { id } = part;
-          const isActive = (id !== null && id === activeId) || (part.hover === 'share' && shareActive);
+          const isActive = isPartActive(part, activeId, shareActive);
           return (
             <group key={index}>
               {/* Klick und Hover liegen als echte Links im DOM über der Szene (SceneNav), nicht hier. */}
-              <Lift offset={part.liftBy ?? [0, lift, 0]} active={isActive} smooth={animate}>
+              <Lift offset={activeOffset(part, lift)} active={isActive} smooth={animate}>
                 <Animated anim={part.anim} animate={animate}>
-                  {part.smooth ? (
+                  {part.kind === 'smooth' ? (
                     part.boxes.map((box, i) => <Block key={i} box={box} color={colors.tone[box.tone ?? part.tone]} glow={0} edge={null} />)
                   ) : (
                     <VoxelPart voxels={voxels[index] ?? []} colors={colors} active={isActive} animate={animate} smooth={animate} />

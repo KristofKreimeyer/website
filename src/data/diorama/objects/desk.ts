@@ -4,7 +4,7 @@ import { box } from '../world';
 /** Schreibtisch mit Bildschirmen (Projekte), Schreibmaschine (Schreiben), Papier, Tastatur, Lampe und Tasse. */
 export const DESK_PARTS: readonly Source[] = [
   {
-    id: null,
+    kind: 'decor',
     tone: 'wood',
     boxes: [
       box([-1.85, 0.45, -0.95], [0.12, 0.9, 0.12]),
@@ -15,6 +15,7 @@ export const DESK_PARTS: readonly Source[] = [
     ],
   },
   {
+    kind: 'nav',
     id: 'projects',
     tone: 'screen',
     boxes: [
@@ -29,6 +30,7 @@ export const DESK_PARTS: readonly Source[] = [
     ],
   },
   {
+    kind: 'nav',
     id: 'writing',
     tone: 'cream',
     boxes: [
@@ -39,29 +41,29 @@ export const DESK_PARTS: readonly Source[] = [
       box([-1.12, 1.3, -0.36], [0.16, 0.06, 0.04], 'plant'),
     ],
   },
-  { id: null, tone: 'cream', anim: { kind: 'paper', pivot: [0, 0, 0] }, boxes: [box([-1.4, 1.07, -0.2], [0.4, 0.05, 0.3])] },
+  { kind: 'decor', tone: 'cream', anim: { kind: 'paper', pivot: [0, 0, 0] }, boxes: [box([-1.4, 1.07, -0.2], [0.4, 0.05, 0.3])] },
   {
-    id: null,
+    kind: 'decor',
     tone: 'keys',
     boxes: [box([0.35, 1.06, 0.0], [0.9, 0.06, 0.3]), box([1.15, 1.04, 0.0], [0.4, 0.05, 0.34], 'cabinet'), box([1.15, 1.09, 0.0], [0.1, 0.05, 0.16], 'ink')],
   },
   {
-    id: null,
+    kind: 'decor',
     tone: 'metal',
     boxes: [box([1.55, 1.04, -0.75], [0.26, 0.06, 0.26]), box([1.55, 1.34, -0.75], [0.05, 0.6, 0.05]), box([1.4, 1.66, -0.7], [0.38, 0.12, 0.22], 'lamp')],
   },
-  { id: null, tone: 'cream', boxes: [box([1.5, 1.17, 0.1], [0.26, 0.32, 0.26]), box([1.68, 1.18, 0.1], [0.1, 0.16, 0.06])] },
+  { kind: 'decor', tone: 'cream', boxes: [box([1.5, 1.17, 0.1], [0.26, 0.32, 0.26]), box([1.68, 1.18, 0.1], [0.1, 0.16, 0.06])] },
 ];
 
 /** Buch und kleine Pflanze auf dem Tisch. */
 export const DESK_DECOR: readonly Source[] = [
   {
-    id: null,
+    kind: 'decor',
     tone: 'book',
     boxes: [box([-1.75, 1.09, 0.0], [0.16, 0.16, 0.16])],
   },
   {
-    id: null,
+    kind: 'decor',
     tone: 'plant',
     anim: { kind: 'sway', pivot: [-1.75, 1.17, 0.0] },
     boxes: [box([-1.75, 1.24, 0.0], [0.04, 0.14, 0.04]), box([-1.75, 1.36, 0.0], [0.22, 0.12, 0.22]), box([-1.75, 1.46, 0.0], [0.12, 0.1, 0.12])],
@@ -71,6 +73,7 @@ export const DESK_DECOR: readonly Source[] = [
 /** Vorn auf dem Tisch: Mikrofonarm (Kontakt) und Headset auf Ständer. */
 export const DESK_FRONT: readonly Source[] = [
   {
+    kind: 'nav',
     id: 'contact',
     tone: 'ink',
     boxes: [
@@ -86,7 +89,7 @@ export const DESK_FRONT: readonly Source[] = [
     ],
   },
   {
-    id: null,
+    kind: 'decor',
     tone: 'ink',
     boxes: [
       // Headset auf Ständer

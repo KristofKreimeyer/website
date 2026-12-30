@@ -47,7 +47,7 @@ export interface Palette {
   readonly posterFloor?: number;
 }
 
-export type SceneKey = 'screen' | 'screenLine' | 'cabinet' | 'metal' | 'white' | 'ink' | 'inkLight' | 'keys' | 'checker' | 'rug' | 'rugLight' | 'rugAccent';
+type SceneKey = 'screen' | 'screenLine' | 'cabinet' | 'metal' | 'white' | 'ink' | 'inkLight' | 'keys' | 'checker' | 'rug' | 'rugLight' | 'rugAccent';
 
 const sceneBlue = {
   screen: '#4f8fd8',
@@ -497,7 +497,7 @@ export const PALETTES: readonly Palette[] = [
 ];
 
 /** CSS-Variablen einer Palette. */
-export function paletteVars(p: Palette): Record<string, string> {
+function paletteVars(p: Palette): Record<string, string> {
   const u = p.ui;
   const v: Record<string, string> = {
     'color-scheme': p.scheme,

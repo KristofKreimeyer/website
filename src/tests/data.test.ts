@@ -60,7 +60,7 @@ describe('Klickflächen', () => {
 describe('Szene', () => {
   it('jedes Navigationsobjekt kommt genau einmal vor und hat Quader', () => {
     for (const { id } of NAV_ITEMS) {
-      expect(PARTS.filter((p) => p.id === id)).toHaveLength(1);
+      expect(PARTS.filter((p) => p.kind === 'nav' && p.id === id)).toHaveLength(1);
       expect(navBoxes(id).length).toBeGreaterThan(0);
     }
   });

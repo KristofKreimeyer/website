@@ -3,7 +3,7 @@ import type { Locale, NavId } from './nav';
 
 const SITE_NAME = SITE.name;
 
-export interface JsonLdInput {
+interface JsonLdInput {
   locale: Locale;
   title: string;
   description?: string | undefined;

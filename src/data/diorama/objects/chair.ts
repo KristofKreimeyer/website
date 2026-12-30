@@ -21,6 +21,7 @@ const [CX, , CZ] = CHAIR;
 /** Gaming-Stuhl (Über mich). */
 export const CHAIR_PARTS: readonly Source[] = [
   {
+    kind: 'nav',
     id: 'about',
     tone: 'ink',
     anim: { kind: 'swivel', pivot: [CX, 0, CZ] },

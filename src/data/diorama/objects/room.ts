@@ -40,18 +40,17 @@ function rug([cx, , cz]: Vec3, s: number): Box[] {
 /** Erdblock, Dielenboden und Teppich (hinterste Schicht). */
 export const ROOM_PARTS: readonly Source[] = [
   {
-    id: null,
-    smooth: true,
+    kind: 'smooth',
     tone: 'dirt',
     boxes: [box([(BOUNDS.x0 + BOUNDS.x1) / 2, -0.375, (BOUNDS.z0 + BOUNDS.z1) / 2], [BOUNDS.x1 - BOUNDS.x0, 0.55, BOUNDS.z1 - BOUNDS.z0])],
   },
-  { id: null, smooth: true, tone: 'plank', boxes: planks() },
-  { id: null, smooth: true, tone: 'rug', boxes: rug(RUG_CENTER, 1.35) },
+  { kind: 'smooth', tone: 'plank', boxes: planks() },
+  { kind: 'smooth', tone: 'rug', boxes: rug(RUG_CENTER, 1.35) },
 ];
 
 /** Bücherstapel auf dem Boden vorn (rein dekorativ). */
 export const FLOOR_BOOKS: Source = {
-  id: null,
+  kind: 'decor',
   tone: 'book',
   boxes: [box([0.3, 0.05, 4.2], [0.5, 0.1, 0.36]), box([0.32, 0.14, 4.2], [0.44, 0.08, 0.32], 'accent'), box([0.28, 0.21, 4.2], [0.4, 0.06, 0.3], 'cream')],
 };

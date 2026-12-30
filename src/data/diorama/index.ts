@@ -49,9 +49,19 @@ const PARTS_SOURCE: readonly Source[] = [
 
 export const PARTS: readonly Part[] = PARTS_SOURCE.map(place);
 
+/** Ob ein Teil gerade angehoben ist: sein Navigationsobjekt ist aktiv oder das Teilen-Zeichen liegt unter Zeiger oder Fokus. */
+export function isPartActive(part: Part, activeId: NavId | null, shareActive: boolean): boolean {
+  return part.kind === 'nav' ? part.id === activeId : part.kind === 'share' && shareActive;
+}
+
+/** Verschiebung im aktiven Zustand: Navigationsobjekte heben sich um `lift`, das Teilen-Zeichen tritt aus der Wand. */
+export function activeOffset(part: Part, lift: number): Vec3 {
+  return part.kind === 'share' ? part.liftBy : [0, lift, 0];
+}
+
 /** Alle Quader eines Navigationsobjekts samt dem, worauf es steht (Drucker: Schrank), für die Klickfläche. */
 export function navBoxes(id: NavId): readonly Box[] {
-  const part = PARTS.find((p) => p.id === id);
+  const part = PARTS.find((p) => p.kind === 'nav' && p.id === id);
   const own = part?.boxes ?? [];
   return id === 'lab' ? [...own, CABINET_BOX] : own;
 }

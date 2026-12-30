@@ -24,4 +24,4 @@ export const SHARE_BOXES: readonly Box[] = (() => {
 export const SHARE_LIFT: Vec3 = [ACTIVE_LIFT, 0, 0];
 
 // Teilen-Zeichen an der linken Wand, neben dem Bilderrahmen, auf gleicher Höhe (ohne Tafel, frei vor dem Glas).
-export const SHARE_PART: Source = { id: null, hover: 'share', liftBy: SHARE_LIFT, tone: 'accent', boxes: SHARE_BOXES };
+export const SHARE_PART: Source = { kind: 'share', liftBy: SHARE_LIFT, tone: 'accent', boxes: SHARE_BOXES };

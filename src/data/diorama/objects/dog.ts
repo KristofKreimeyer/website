@@ -6,7 +6,7 @@ const DOG: Vec3 = [0.5, 0, 0.9];
 /** Hund auf dem Teppich: Körper atmet, Schwanz wedelt. */
 export const DOG_PARTS: readonly Source[] = [
   {
-    id: null,
+    kind: 'decor',
     shift: DOG,
     tone: 'fur',
     anim: { kind: 'breathe', pivot: [1.0, 0, 1.05] },
@@ -25,7 +25,7 @@ export const DOG_PARTS: readonly Source[] = [
     ],
   },
   {
-    id: null,
+    kind: 'decor',
     shift: DOG,
     tone: 'fur',
     anim: { kind: 'wag', pivot: [1.0, 0.15, 0.85] },

@@ -8,7 +8,7 @@ const FRAME: Vec3 = [0, 0.3, 2.3];
 /** Niedriges Regal an der linken Wand mit Pflanze und Büchern, Bilderrahmen an der Wand. */
 export const WALL_PARTS: readonly Source[] = [
   {
-    id: null,
+    kind: 'decor',
     shift: LOW_SHELF,
     tone: 'shelf',
     boxes: [
@@ -22,9 +22,9 @@ export const WALL_PARTS: readonly Source[] = [
       ...plantPot(-2.13, 0.55, 0.8, 0.55),
     ],
   },
-  { id: null, shift: LOW_SHELF, tone: 'leaf', anim: { kind: 'sway', pivot: [-2.13, 0.85, 0.55] }, boxes: plantLeaves(-2.13, 0.55, 0.8, 0.55) },
+  { kind: 'decor', shift: LOW_SHELF, tone: 'leaf', anim: { kind: 'sway', pivot: [-2.13, 0.85, 0.55] }, boxes: plantLeaves(-2.13, 0.55, 0.8, 0.55) },
   {
-    id: null,
+    kind: 'decor',
     shift: FRAME,
     tone: 'frame',
     boxes: [

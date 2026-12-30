@@ -12,7 +12,7 @@ export function projectPoint([x, y, z]: Vec3): [number, number] {
 const A = 1 / Math.SQRT2;
 const B = 1 / Math.sqrt(6);
 
-export interface WallPlacement {
+interface WallPlacement {
   /** Ursprung (oben links des Textfelds) in Welteinheiten ab Bildmitte. */
   readonly tx: number;
   readonly ty: number;
@@ -55,7 +55,7 @@ export const spoolScreens = (): Array<[number, number]> => SPOOLS.map((s) => pro
 export const shelfScreenCenter = (): [number, number] => projectPoint(SHELF_CENTER);
 
 /** Klickfläche eines Navigationsobjekts im Bild: Mittelpunkt und Größe in Welteinheiten, Umriss als clip-path (konvexe Hülle). */
-export interface ObjectHit {
+interface ObjectHit {
   readonly id: NavId;
   readonly cx: number;
   readonly cy: number;

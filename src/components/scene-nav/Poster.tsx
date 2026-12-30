@@ -1,4 +1,4 @@
-import { BOUNDS, PARTS, WORLD_HEIGHT, WORLD_WIDTH, floorLines, wallLines, type Box, type Vec3 } from '../../data/diorama';
+import { BOUNDS, PARTS, activeOffset, isPartActive, WORLD_HEIGHT, WORLD_WIDTH, floorLines, wallLines, type Box, type Vec3 } from '../../data/diorama';
 import { projectPoint } from '../../data/projection';
 import type { NavId } from '../../data/nav';
 import { SPOOLS } from '../../data/shelf';
@@ -84,10 +84,10 @@ export function Poster({
         })}
       </g>
       {PARTS.map((part, index) => {
-        const active = (part.id !== null && part.id === activeId) || (part.hover === 'share' && shareActive);
-        const offset: Vec3 = active ? (part.liftBy ?? [0, lift, 0]) : [0, 0, 0];
+        const active = isPartActive(part, activeId, shareActive);
+        const offset: Vec3 = active ? activeOffset(part, lift) : [0, 0, 0];
         return (
-          <g key={index} data-kind={part.id ? 'nav' : 'static'} data-active={active || undefined}>
+          <g key={index} data-kind={part.kind === 'nav' ? 'nav' : 'static'} data-active={active || undefined}>
             {part.boxes.map((b, i) => {
               const f = faces(b, offset);
               const tone = b.tone ?? part.tone;

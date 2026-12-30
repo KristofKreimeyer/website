@@ -2,7 +2,7 @@ import { useCallback, useReducer } from 'react';
 import type { NavId } from '../../data/nav';
 
 export type Source = 'hover' | 'focus';
-export type SetActive = (source: Source, id: NavId | null) => void;
+type SetActive = (source: Source, id: NavId | null) => void;
 
 interface State {
   hover: NavId | null;
