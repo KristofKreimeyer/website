@@ -27,7 +27,6 @@ export function useFade(target: boolean, smooth: boolean, onStep: (eased: number
     onStep(ease(p.current));
     if (p.current !== goal) invalidate();
   });
-  return ease(p.current);
 }
 
 /** Hebt ein Objekt sanft an und senkt es wieder. */

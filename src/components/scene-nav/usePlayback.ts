@@ -1,21 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { readStorage } from '../../lib/storage';
 import { prefersSaveData } from './useCanRender3d';
 
-/** Zustände, die das Dauerzeichnen der Szene begrenzen: save-data, verdeckter Tab und die gemerkte Pause (WCAG 2.2.2). */
+const never = () => () => {};
+const onVisibility = (notify: () => void) => {
+  document.addEventListener('visibilitychange', notify);
+  return () => document.removeEventListener('visibilitychange', notify);
+};
+
+/**
+ * Zustände, die das Dauerzeichnen der Szene begrenzen: save-data, verdeckter Tab und die gemerkte Pause (WCAG 2.2.2).
+ * Auf dem Server und beim Hydrieren gelten die Standardwerte (sichtbar, nicht gespart, nicht pausiert).
+ */
 export function usePlayback() {
-  const [tabVisible, setTabVisible] = useState(true);
-  const [saveData, setSaveData] = useState(false);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    setSaveData(prefersSaveData());
-    setPaused(readStorage('motion') === 'paused'); // gesperrter Speicher: ohne Merken weiter
-    const sync = () => setTabVisible(!document.hidden);
-    sync();
-    document.addEventListener('visibilitychange', sync);
-    return () => document.removeEventListener('visibilitychange', sync);
-  }, []);
-
+  const tabVisible = useSyncExternalStore(
+    onVisibility,
+    () => !document.hidden,
+    () => true,
+  );
+  const saveData = useSyncExternalStore(never, prefersSaveData, () => false);
+  const paused = useSyncExternalStore(
+    never,
+    () => readStorage('motion') === 'paused',
+    () => false,
+  ); // gesperrter Speicher: ohne Merken weiter
   return { tabVisible, saveData, paused };
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Locale, NavId } from '../../data/nav';
 import { PageView } from './PageView';
 
@@ -24,10 +24,12 @@ interface Props {
  */
 export function PageOverlay({ locale, pages, openId, onClose, onNavigate }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const last = useRef<OverlayPage | undefined>(undefined);
   const page = pages.find((p) => p.id === openId);
-  if (page) last.current = page;
-  const shown = page ?? last.current;
+  /** Beim Schließen bleibt der Inhalt stehen, bis das Overlay weg ist (kein Leerlaufen mitten im Ausblenden). */
+  const [last, setLast] = useState<OverlayPage | undefined>(undefined);
+  if (page && page !== last) setLast(page);
+  const shown = page ?? last;
+  const lastId = last?.id;
   const title = pageTitle(shown);
 
   useEffect(() => {
@@ -38,12 +40,12 @@ export function PageOverlay({ locale, pages, openId, onClose, onNavigate }: Prop
     } else if (dialog.open) {
       dialog.close();
       // Wurde per Klick auf ein 3D-Objekt geöffnet, gibt es keinen Auslöser: Fokus zurück an den Objektlink.
-      const id = last.current?.id;
+      const id = lastId;
       requestAnimationFrame(() => {
         if (document.activeElement === document.body) document.querySelector<HTMLElement>(`a[data-nav="${id}"]`)?.focus();
       });
     }
-  }, [openId]);
+  }, [openId, lastId]);
 
   useEffect(() => {
     if (!shown || openId === null) return;

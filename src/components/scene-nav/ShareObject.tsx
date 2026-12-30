@@ -87,6 +87,20 @@ export function ShareObject({ locale, title, hidden, onActive }: ShareObjectProp
   const hover = useRef(false);
   const focus = useRef(false);
   const sync = useCallback(() => onActive(hover.current || focus.current), [onActive]);
+  const setHover = useCallback(
+    (on: boolean) => {
+      hover.current = on;
+      sync();
+    },
+    [sync],
+  );
+  const setFocus = useCallback(
+    (on: boolean) => {
+      focus.current = on;
+      sync();
+    },
+    [sync],
+  );
   const t = TEXT[locale];
   const [status, setStatus] = useState('');
   const [toast, setToast] = useState({ text: '', ok: true });
@@ -144,14 +158,8 @@ export function ShareObject({ locale, title, hidden, onActive }: ShareObjectProp
           className="share-btn"
           aria-label={t.label}
           onClick={() => void activate()}
-          {...hoverHandlers((on) => {
-            hover.current = on;
-            sync();
-          })}
-          {...keyboardFocusHandlers((on) => {
-            focus.current = on;
-            sync();
-          })}
+          {...hoverHandlers(setHover)}
+          {...keyboardFocusHandlers(setFocus)}
         />
         {/* Rahmen in Form des Zeichens bei Tastaturfokus (wie bei den Objekten); bei Hover tritt das Zeichen in der Szene aus der Wand. */}
         <svg className="obj-ring share-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">

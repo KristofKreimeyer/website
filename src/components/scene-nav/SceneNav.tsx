@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ACTIVE_LIFT } from '../../data/diorama';
 import type { Locale, NavId } from '../../data/nav';
 import { PALETTES } from '../../data/palettes';
@@ -52,17 +52,17 @@ export function SceneNav({ locale, title, tagline, hint, pages }: SceneNavProps)
   const { pulse, onPulseDone } = useFirstVisitPulse(ready, animate);
 
   /** Beim Verlassen bleibt der letzte Text stehen, damit er nicht mitten im Ausblenden wechselt. */
-  const lastActive = useRef<NavId | null>(null);
-  if (activeId) lastActive.current = activeId;
-  const detail = pages.find((p) => p.id === (activeId ?? lastActive.current));
+  const [lastActive, setLastActive] = useState<NavId | null>(null);
+  if (activeId && activeId !== lastActive) setLastActive(activeId);
+  const detail = pages.find((p) => p.id === (activeId ?? lastActive));
   const de = locale === 'de';
   const spoolActive = Math.max(
     0,
     PALETTES.findIndex((p) => p.id === paletteId),
   );
-  const lastSpool = useRef<number | null>(null);
-  if (spoolHover !== null) lastSpool.current = spoolHover;
-  const spoolLabel = PALETTES[lastSpool.current ?? spoolActive]!.name[locale];
+  const [lastSpool, setLastSpool] = useState<number | null>(null);
+  if (spoolHover !== null && spoolHover !== lastSpool) setLastSpool(spoolHover);
+  const spoolLabel = PALETTES[spoolHover ?? lastSpool ?? spoolActive]!.name[locale];
   const paletteLabel = de ? 'Farbpalette' : 'Colour palette';
 
   /** Startseite zeigt alles zugleich: sobald das erste 3D-Bild steht oder der Poster als Ersatz gilt (siehe Base.astro). */
