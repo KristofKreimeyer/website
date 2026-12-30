@@ -3,6 +3,18 @@ import { projectPoint } from '../../data/projection';
 import type { NavId } from '../../data/nav';
 import { SPOOLS } from '../../data/shelf';
 
+/** Koordinate mit drei Nachkommastellen (Tausendstel einer Welteinheit, weit unter einem Bildpunkt), ohne „-0“. */
+const n3 = (n: number) => (Math.round(n * 1000) / 1000).toString();
+
+/** Bodenraster: Linien, deren Deckkraft auf null rundet, sind unsichtbar und bleiben weg (spart rund die Hälfte des Posters). */
+const FLOOR = floorLines().flatMap(({ a, b, fade }) => {
+  const opacity = Math.round(fade * 0.55 * 1000) / 1000;
+  if (opacity === 0) return [];
+  const [x1, y1] = projectPoint(a);
+  const [x2, y2] = projectPoint(b);
+  return [{ x1: n3(x1), y1: n3(y1), x2: n3(x2), y2: n3(y2), opacity }];
+});
+
 const pt = (p: Vec3) =>
   projectPoint(p)
     .map((n) => n.toFixed(3))
@@ -57,11 +69,9 @@ export function Poster({
       aria-hidden="true"
     >
       <g>
-        {floorLines().map(({ a, b, fade }, i) => {
-          const [ax, ay] = projectPoint(a);
-          const [bx, by] = projectPoint(b);
-          return <line key={i} className="floor-line" x1={ax} y1={ay} x2={bx} y2={by} strokeOpacity={(fade * 0.55).toFixed(3)} />;
-        })}
+        {FLOOR.map(({ x1, y1, x2, y2, opacity }, i) => (
+          <line key={i} className="floor-line" x1={x1} y1={y1} x2={x2} y2={y2} strokeOpacity={opacity} />
+        ))}
       </g>
       <g>
         {WALLS.map((wall, i) => (
