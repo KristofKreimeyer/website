@@ -1,0 +1,44 @@
+---
+interface Props {
+  de: boolean;
+}
+const { de } = Astro.props;
+---
+<script is:inline define:vars={{ de }}>
+  (() => {
+    const root = document.documentElement;
+    const picker = document.getElementById('palette-picker');
+    if (!picker) return;
+    const inputs = [...picker.querySelectorAll('input[name=palette]')];
+    const status = document.getElementById('palette-status');
+    const sync = (id, announce) => {
+      const chosen = inputs.find((i) => i.value === id) || inputs[0];
+      inputs.forEach((i) => (i.checked = i === chosen));
+      picker.querySelector('.palette-current').textContent = chosen.dataset.name;
+      picker.querySelector('summary .palette-swatches').innerHTML = chosen.closest('label').querySelector('.palette-swatches').innerHTML;
+      if (announce && status) status.textContent = (de ? 'Farbpalette: ' : 'Colour palette: ') + chosen.dataset.name;
+    };
+    sync(root.dataset.palette, false);
+    inputs.forEach((i) =>
+      i.addEventListener('change', () => {
+        root.dataset.palette = i.value;
+        try { localStorage.setItem('palette', i.value); } catch (e) {}
+        sync(i.value, true);
+        window.dispatchEvent(new Event('palettechange'));
+      }),
+    );
+    /* Wahl am Filament-Regal (Startseite): Auswahl nachziehen, Ansage kommt vom Ereignis. */
+    window.addEventListener('palettechange', (e) => sync(root.dataset.palette, !!(e.detail && e.detail.announce)));
+    picker.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && picker.open) {
+        e.preventDefault();
+        e.stopPropagation();
+        picker.open = false;
+        picker.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (picker.open && !picker.contains(e.target)) picker.open = false;
+    });
+  })();
+</script>

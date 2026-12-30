@@ -2,11 +2,14 @@
 import '@fontsource/atkinson-hyperlegible-next/400.css';
 import '@fontsource/atkinson-hyperlegible-next/700.css';
 import '../styles/global.css';
-import font400 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
-import font700 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2?url';
+import Loader from '../components/Loader.astro';
+import PalettePicker from '../components/PalettePicker.astro';
+import PalettePickerScript from '../components/PalettePickerScript.astro';
+import PaletteInit from '../components/head/PaletteInit.astro';
+import SceneGate from '../components/head/SceneGate.astro';
+import Seo from '../components/head/Seo.astro';
 import { homeFor, hrefFor, NAV_ITEMS, type Locale, type NavId } from '../data/nav';
-import { DEFER_QUERY } from '../components/scene-nav/useCanRender3d';
-import { DEFAULT_PALETTE, PALETTES, paletteCss } from '../data/palettes';
+import { paletteCss } from '../data/palettes';
 
 interface Props {
   locale: Locale;
@@ -21,89 +24,7 @@ const { locale, title, current, notFound = false, home = false, description } = 
 const other: Locale = locale === 'de' ? 'en' : 'de';
 const path = (l: Locale) => (current ? hrefFor(current, l) : homeFor(l));
 const de = locale === 'de';
-const ids = PALETTES.map((p) => p.id);
-/* Absolute URLs (canonical, hreflang, Open Graph) gibt es erst, wenn `site` in astro.config.mjs gesetzt ist. */
-const abs = (href: string) => (Astro.site ? new URL(href, Astro.site).href : undefined);
-const ogImage = notFound ? undefined : abs('/og-image.jpg');
-const ogAlt = de ? 'Isometrisches Voxel-Arbeitszimmer mit dem Schriftzug Kristof Kreimeyer, Portfolio' : 'Isometric voxel study room with the text Kristof Kreimeyer, portfolio';
-const SITE_NAME = 'Kristof Kreimeyer';
-const siteUrl = abs('/');
-/* Strukturierte Daten nur mit belegten Angaben (Name, Schwerpunkte, Sprachen, Kontakt, Profile). */
-const jsonLd =
-  siteUrl && !notFound
-    ? JSON.stringify({
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'Person',
-            '@id': `${siteUrl}#person`,
-            name: SITE_NAME,
-            url: siteUrl,
-            jobTitle: 'Frontend Developer',
-            knowsAbout: ['Web accessibility', 'WCAG 2.2', 'React', 'TypeScript', 'Frontend development', 'Web performance'],
-            knowsLanguage: ['de', 'en'],
-            email: 'mailto:kontakt@kristof-kreimeyer.de',
-            sameAs: ['https://www.linkedin.com/in/kristof-kreimeyer', 'https://github.com/KristofKreimeyer'],
-          },
-          {
-            '@type': 'WebSite',
-            '@id': `${siteUrl}#website`,
-            url: siteUrl,
-            name: SITE_NAME,
-            inLanguage: ['de', 'en'],
-            publisher: { '@id': `${siteUrl}#person` },
-          },
-          ...(current === 'projects'
-            ? [
-                {
-                  '@type': 'SoftwareSourceCode',
-                  '@id': 'https://github.com/KristofKreimeyer/console',
-                  name: 'Console',
-                  description: de
-                    ? 'Frühere Version dieser Website: ein Portfolio als Terminal.'
-                    : 'Previous version of this website: a portfolio built as a terminal.',
-                  codeRepository: 'https://github.com/KristofKreimeyer/console',
-                  programmingLanguage: ['TypeScript', 'CSS'],
-                  author: { '@id': `${siteUrl}#person` },
-                },
-                {
-                  '@type': 'SoftwareSourceCode',
-                  '@id': 'https://github.com/KristofKreimeyer/basketball',
-                  name: de ? 'Basketball-Managerspiel' : 'Basketball manager game',
-                  description: de
-                    ? 'Browserspiel in Entwicklung: Basketball-Manager mit Spielsimulation, live übertragen per WebSocket über Cloudflare Workers und Durable Objects.'
-                    : 'Browser game in development: a basketball manager with a match simulation, streamed live over WebSocket via Cloudflare Workers and Durable Objects.',
-                  codeRepository: 'https://github.com/KristofKreimeyer/basketball',
-                  programmingLanguage: ['TypeScript', 'HTML'],
-                  runtimePlatform: 'Cloudflare Workers',
-                  author: { '@id': `${siteUrl}#person` },
-                },
-              ]
-            : []),
-          {
-            '@type': current === 'contact' ? 'ContactPage' : current ? 'WebPage' : 'ProfilePage',
-            '@id': `${abs(path(locale))}#webpage`,
-            url: abs(path(locale)),
-            name: title,
-            ...(description ? { description } : {}),
-            inLanguage: locale,
-            isPartOf: { '@id': `${siteUrl}#website` },
-            about: { '@id': `${siteUrl}#person` },
-            ...(current ? {} : { mainEntity: { '@id': `${siteUrl}#person` } }),
-          },
-        ],
-      }).replace(/</g, '\\u003c')
-    : undefined;
-const canonical = notFound ? undefined : abs(path(locale));
-const alternates = notFound
-  ? []
-  : [
-      { lang: locale, href: abs(path(locale)) },
-      { lang: other, href: abs(path(other)) },
-      { lang: 'x-default', href: abs(path('de')) },
-    ].filter((a): a is { lang: string; href: string } => a.href !== undefined);
 ---
-
 <!doctype html>
 <html lang={locale}>
   <head>
@@ -112,70 +33,14 @@ const alternates = notFound
     {/* Bewusst noch nicht indexieren; erst entfernen, wenn die Seite live gehen soll. */}
     <meta name="robots" content="noindex" />
     <style is:inline set:html={paletteCss()} />
-    <script is:inline define:vars={{ ids, def: DEFAULT_PALETTE }}>
-      /* Vor dem ersten Paint: Palette wählen (?palette=…, gespeicherte Wahl, sonst Kontrastwunsch des Systems, sonst Standard). */
-      (() => {
-        let id = def;
-        try {
-          const q = new URLSearchParams(location.search).get('palette');
-          if (q && ids.includes(q)) localStorage.setItem('palette', q);
-          const stored = localStorage.getItem('palette');
-          if (stored && ids.includes(stored)) id = stored;
-          else if (matchMedia('(prefers-contrast: more)').matches) id = matchMedia('(prefers-color-scheme: light)').matches ? 'kontrast-hell' : 'kontrast-dunkel';
-        } catch (e) {}
-        document.documentElement.dataset.palette = id;
-      })();
-    </script>
-    <script is:inline define:vars={{ home, deferQuery: DEFER_QUERY }}>
-      /* Startseite: Inhalt bleibt unsichtbar (data-scene=loading), bis das erste 3D-Bild steht; dann erscheint alles zugleich (SceneNav setzt `ready`).
-         Ohne JavaScript wird das Attribut nie gesetzt. Langsames Gerät oder Netz: nach 4 s kommt alles mit dem Poster (siehe .poster in global.css). */
-      const root = document.documentElement;
-      /* Schmale/Touch-Geräte: Poster sofort sichtbar (kein Warten auf die 3D-Szene); sie wird später nachgeladen (useCanRender3d). */
-      const deferred = home && matchMedia(deferQuery).matches;
-      if (deferred) root.dataset.late = '';
-      else if (home) root.dataset.scene = 'loading';
-      setTimeout(() => {
-        root.dataset.late = '';
-        if (home) root.dataset.scene = 'ready';
-      }, 4000);
-      /* Zurück-Navigation aus dem bfcache: nie mit unsichtbarem Inhalt stehen bleiben. */
-      addEventListener('pageshow', (event) => { if (event.persisted && home) root.dataset.scene = 'ready'; });
-    </script>
+    <PaletteInit />
+    <SceneGate home={home} />
     {/* Ohne JavaScript gibt es keine 3D-Szene: Poster zeigen. */}
     <noscript set:html={'<style>.poster { opacity: 1 !important; }</style>'} />
-    <title>{title}</title>
-    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={font700} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {description && <meta name="description" content={description} />}
-    {!notFound && <meta property="og:type" content="website" />}
-    {!notFound && <meta property="og:title" content={title} />}
-    {!notFound && description && <meta property="og:description" content={description} />}
-    {!notFound && <meta property="og:locale" content={locale === 'de' ? 'de_DE' : 'en_GB'} />}
-    {!notFound && <meta property="og:locale:alternate" content={other === 'de' ? 'de_DE' : 'en_GB'} />}
-    {canonical && <meta property="og:url" content={canonical} />}
-    {!notFound && <meta name="twitter:card" content="summary_large_image" />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:width" content="1200" />}
-    {ogImage && <meta property="og:image:height" content="630" />}
-    {ogImage && <meta property="og:image:alt" content={ogAlt} />}
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
-    {canonical && <link rel="canonical" href={canonical} />}
-    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <Seo locale={locale} title={title} current={current} notFound={notFound} description={description} />
   </head>
   <body class={home ? 'home-page' : undefined}>
-    {home && (
-      <div class="loader" role="status">
-        <svg viewBox="-10 -5 68 28" aria-hidden="true" focusable="false">
-          <g class="vox" style="--i:0" transform="translate(0 0)"><g class="vox-in"><path d="M0 0 8.66 5 0 10-8.66 5Z" /><path d="M-8.66 5 0 10V20L-8.66 15Z" fill-opacity="0.7" /><path d="M0 10 8.66 5V15L0 20Z" fill-opacity="0.5" /></g></g>
-          <g class="vox" style="--i:1" transform="translate(24 0)"><g class="vox-in"><path d="M0 0 8.66 5 0 10-8.66 5Z" /><path d="M-8.66 5 0 10V20L-8.66 15Z" fill-opacity="0.7" /><path d="M0 10 8.66 5V15L0 20Z" fill-opacity="0.5" /></g></g>
-          <g class="vox" style="--i:2" transform="translate(48 0)"><g class="vox-in"><path d="M0 0 8.66 5 0 10-8.66 5Z" /><path d="M-8.66 5 0 10V20L-8.66 15Z" fill-opacity="0.7" /><path d="M0 10 8.66 5V15L0 20Z" fill-opacity="0.5" /></g></g>
-        </svg>
-        <span class="visually-hidden">{de ? 'Szene wird geladen' : 'Loading scene'}</span>
-      </div>
-    )}
+    {home && <Loader de={de} />}
     <a class="skip-link" href="#content">{de ? 'Zum Inhalt springen' : 'Skip to content'}</a>
     <div class:list={['page', { 'page--home': home }]}>
       <header class="site-header">
@@ -190,27 +55,7 @@ const alternates = notFound
           </nav>
         )}
         <div class="site-tools">
-          <details class:list={['palette', { 'palette--shelf': home }]} id="palette-picker">
-            <summary>
-              <span class="palette-swatches" aria-hidden="true"></span>
-              <span>{de ? 'Farbpalette' : 'Colour palette'}: <span class="palette-current"></span></span>
-            </summary>
-            <fieldset class="palette-panel">
-              <legend>{de ? 'Farbpalette wählen' : 'Choose a colour palette'}</legend>
-              {PALETTES.map((p) => (
-                <label class="palette-option">
-                  <input type="radio" name="palette" value={p.id} data-name={p.name[locale]} />
-                  <span class="palette-swatches" aria-hidden="true">
-                    {[p.ui.bg, p.ui.glow, p.ui.link, p.ui.active].map((c) => <span style={`background:${c}`} />)}
-                  </span>
-                  <span class="palette-name">
-                    {p.name[locale]}
-                    {p.note && <small>{p.note[locale]}</small>}
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-          </details>
+          <PalettePicker locale={locale} home={home} />
           <a href={path(other)} hreflang={other} lang={other}>{other === 'en' ? 'English' : 'Deutsch'}</a>
         </div>
         <p class="visually-hidden" role="status" id="palette-status"></p>
@@ -219,43 +64,6 @@ const alternates = notFound
         <slot />
       </main>
     </div>
-    <script is:inline define:vars={{ de }}>
-      (() => {
-        const root = document.documentElement;
-        const picker = document.getElementById('palette-picker');
-        if (!picker) return;
-        const inputs = [...picker.querySelectorAll('input[name=palette]')];
-        const status = document.getElementById('palette-status');
-        const sync = (id, announce) => {
-          const chosen = inputs.find((i) => i.value === id) || inputs[0];
-          inputs.forEach((i) => (i.checked = i === chosen));
-          picker.querySelector('.palette-current').textContent = chosen.dataset.name;
-          picker.querySelector('summary .palette-swatches').innerHTML = chosen.closest('label').querySelector('.palette-swatches').innerHTML;
-          if (announce && status) status.textContent = (de ? 'Farbpalette: ' : 'Colour palette: ') + chosen.dataset.name;
-        };
-        sync(root.dataset.palette, false);
-        inputs.forEach((i) =>
-          i.addEventListener('change', () => {
-            root.dataset.palette = i.value;
-            try { localStorage.setItem('palette', i.value); } catch (e) {}
-            sync(i.value, true);
-            window.dispatchEvent(new Event('palettechange'));
-          }),
-        );
-        /* Wahl am Filament-Regal (Startseite): Auswahl nachziehen, Ansage kommt vom Ereignis. */
-        window.addEventListener('palettechange', (e) => sync(root.dataset.palette, !!(e.detail && e.detail.announce)));
-        picker.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && picker.open) {
-            e.preventDefault();
-            e.stopPropagation();
-            picker.open = false;
-            picker.querySelector('summary').focus();
-          }
-        });
-        document.addEventListener('click', (e) => {
-          if (picker.open && !picker.contains(e.target)) picker.open = false;
-        });
-      })();
-    </script>
+    <PalettePickerScript de={de} />
   </body>
 </html>
