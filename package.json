@@ -14,7 +14,9 @@
     "lint": "eslint src scripts",
     "format:check": "prettier --check src scripts",
     "test:smoke": "node scripts/smoke.mjs",
-    "verify": "npm run check:palettes && npm run lint && npm run build && npm run test:smoke"
+    "verify": "npm run check:palettes && npm run lint && npm test && npm run build && npm run test:smoke",
+    "test": "vitest run",
+    "test:perf": "node scripts/perf.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -40,6 +42,7 @@
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0"
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }

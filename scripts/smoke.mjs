@@ -1,10 +1,10 @@
 // Smoke-Test: axe (WCAG 2.x A/AA) auf Startseite und Projekte, DE/EN, Desktop/Mobil.
 // Optional: SHOTS=<ordner> schreibt Screenshots (reduzierte Bewegung, deterministisch).
-// Aufruf: npm run build && npm run test:smoke   (startet selbst `astro preview`)
-import { spawn } from 'node:child_process';
+// Aufruf: npm run build && npm run test:smoke   (liefert `dist/` selbst aus)
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium, devices } from 'playwright';
+import { serve } from './serve.mjs';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const PORT = 4399;
@@ -13,18 +13,8 @@ const PAGES = ['/', '/en/', '/projects/', '/en/projects/'];
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
-const server = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
-const stop = () => server.kill();
+const stop = await serve(PORT);
 process.on('exit', stop);
-
-for (let i = 0; i < 60; i++) {
-  try {
-    if ((await fetch(BASE)).ok) break;
-  } catch {
-    /* Server startet noch */
-  }
-  await new Promise((r) => setTimeout(r, 500));
-}
 
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const setups = [

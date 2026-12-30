@@ -21,8 +21,10 @@ Beim Laden zeigt die Seite zuerst einen flachen SVG-Poster, danach blendet der 3
 | --- | --- |
 | `npm run check:palettes` | Kontrast aller Paletten |
 | `npm run lint` | ESLint (TypeScript ohne `any`, Hooks-Regeln, jsx-a11y) |
+| `npm test` | Unit-Tests (Vitest): Projektion, Voxel, Zufall, Seiteninhalte, `llms.txt` |
 | `npm run build` | `astro check` und Build |
 | `npm run test:smoke` | Playwright + axe (WCAG 2.x A/AA) auf Start- und Projektseite, DE/EN, Desktop/Mobil; `SHOTS=<ordner>` speichert Screenshots |
-| `npm run verify` | alles der Reihe nach |
+| `npm run test:perf` | LCP, FCP und CLS der Startseite (Pixel 7, gedrosselt), mit Grenzwerten |
+| `npm run verify` | alles außer `test:perf` der Reihe nach; dieselben Schritte laufen in `.github/workflows/ci.yml` |
 
-Prettier ist konfiguriert (`npm run format:check`), aber noch nicht auf den gesamten Bestand angewendet, um den Diff klein zu halten.
+Prettier ist konfiguriert (`npm run format:check`) und auf den Bestand angewendet.
