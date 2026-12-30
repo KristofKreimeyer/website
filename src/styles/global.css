@@ -8,44 +8,266 @@ a { color: var(--color-link); text-underline-offset: 0.2em; }
 :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 
 .page { max-width: 72rem; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-8); }
-.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+.site-header { align-items: center; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
 .site-header ul { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
-.site-header a { display: inline-block; min-height: 1.5rem; }
+.site-header a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-header a[aria-current='page'] { font-weight: 700; }
-.placeholder-note { color: var(--color-text-muted); font-size: var(--font-size-small); border: 1px dashed var(--color-border-strong); padding: var(--space-2) var(--space-3); }
 .skip-link { position: absolute; left: var(--space-4); top: -10rem; background: var(--color-surface); padding: var(--space-2) var(--space-3); }
 .skip-link:focus { top: var(--space-2); }
 
 /* Startseite: DOM-Reihenfolge = Lesereihenfolge (Intro, Navigation, Szene) */
-.home { display: grid; gap: var(--space-5); }
+body.home-page { min-height: 100svh; background: radial-gradient(ellipse at 50% 45%, var(--home-glow) 0%, var(--color-bg) 58%, var(--home-edge) 100%) var(--color-bg); }
+.page--home { max-width: none; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: var(--space-5); }
+.page--home .site-header { margin-bottom: var(--space-3); }
+.page--home main { flex: 1; display: flex; flex-direction: column; }
+.home { flex: 1; display: grid; gap: var(--space-4); grid-template-areas: 'intro' 'stage' 'motion'; align-content: start; }
 .home astro-island { display: contents; }
-.home > .intro { grid-area: intro; }
-.scene-menu { grid-area: menu; }
-.stage { grid-area: stage; }
-.home { grid-template-areas: 'intro' 'stage' 'menu'; }
+.intro { grid-area: intro; }
+.stage { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); }
+.stage > :not(.poster) { position: absolute !important; inset: 0; }
+.hint { display: none; }
+.wall-detail { display: none; }
+
+.site-tools { display: flex; align-items: center; gap: var(--space-4); }
+.palette { position: relative; }
+.palette summary { display: flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-3); cursor: pointer; color: var(--color-text); border: 1px solid var(--color-border-strong); border-radius: 0.5rem; font-size: var(--font-size-small); list-style-position: inside; }
+.palette[open] summary { background: color-mix(in srgb, var(--color-text) 10%, transparent); }
+/* Startseite: Die Palette wählt man am Filament-Regal in der Szene. Der Schalter bleibt für Tastatur und Screenreader und erscheint, sobald er Fokus hat. */
+.palette--shelf:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.palette-swatches { display: inline-flex; flex: none; }
+.palette-swatches > span { width: 0.9rem; height: 1.2rem; border: 1px solid var(--color-text); margin-inline-end: -1px; }
+.palette-panel { position: absolute; inset-inline-end: 0; top: calc(100% + 0.4rem); z-index: 60; width: min(24rem, calc(100vw - 2rem)); max-height: min(80vh, 40rem); overflow-y: auto; margin: 0; padding: var(--space-3); background: var(--color-surface); color: var(--color-text); border: 2px solid var(--color-border-strong); border-radius: 0.5rem; box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35); }
+.palette-panel legend { padding: 0 var(--space-2); font-weight: 700; }
+.palette-option { display: flex; align-items: center; gap: var(--space-3); min-height: 2.75rem; padding: var(--space-1) var(--space-2); border-radius: 0.4rem; cursor: pointer; }
+.palette-option:hover { background: color-mix(in srgb, var(--color-text) 10%, transparent); }
+.palette-option:has(input:checked) { outline: 2px solid var(--color-text); outline-offset: -2px; }
+.palette-option:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: 1px; }
+.palette-option input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-link); flex: none; }
+.palette-name { display: grid; line-height: 1.3; font-size: var(--font-size-small); }
+.palette-name small { color: var(--color-text-muted); font-size: 0.85em; }
+@media (max-width: 40rem) { .palette-panel { position: fixed; inset-inline: 1rem; top: auto; bottom: 1rem; width: auto; max-height: 75vh; } }
+@media (forced-colors: active) { .palette-panel { background: Canvas; border-color: CanvasText; } .palette summary { border-color: ButtonText; } }
+.motion-toggle { grid-area: motion; justify-self: start; min-height: 2.75rem; padding: 0 var(--space-3); font: inherit; font-size: var(--font-size-small); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: 0.5rem; cursor: pointer; }
+.motion-toggle:hover { background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface)); }
+.motion-toggle[aria-pressed='true'] { border-style: dashed; }
+
+/* Ab Tablet: Szene füllt die Fläche, Texte liegen als echtes DOM auf den Glaswänden. */
 @media (min-width: 52rem) {
-  .home { grid-template-columns: minmax(16rem, 1fr) 2fr; grid-template-rows: auto 1fr; grid-template-areas: 'intro stage' 'menu stage'; column-gap: var(--space-7); }
+  .home {
+    position: relative; display: block; container-type: size; flex: none; height: max(40rem, calc(100svh - 9.5rem));
+  }
+  .stage { position: absolute; inset: 0; aspect-ratio: auto; }
+  .intro, .hint {
+    --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+    position: absolute; left: 50%; top: 50%; margin: 0; z-index: 1; pointer-events: none;
+    width: calc(var(--w) * var(--u));
+    transform-origin: 0 0;
+    transform: translate(calc(var(--tx) * var(--u)), calc(var(--ty) * var(--u))) matrix(var(--m), 0, 0);
+    font-size: calc(0.2 * var(--u)); line-height: 1.35;
+    color: var(--scene-glass); text-shadow: var(--wall-shadow);
+  }
+  .intro h1 { font-size: 2.3em; line-height: 1.1; margin: 0 0 0.4em; color: var(--color-text-strong); }
+  .intro p { font-size: 1em; max-width: none; margin: 0; }
+}
+@media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+  .wall-layer { transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1); }
+}
+@media (min-width: 52rem) {
+  .intro, .hint { display: grid; }
+  .wall-layer { grid-area: 1 / 1; }
+  .wall-detail { display: block; opacity: 0; }
+  [data-hover] > .wall-layer:not(.wall-detail) { opacity: 0; }
+  [data-hover] > .wall-detail { opacity: 1; }
+  .wall-title { font-size: 2.3em; line-height: 1.1; margin: 0 0 0.4em; color: var(--color-text-strong); font-weight: 700; }
+  .wall-detail p { max-width: none; margin: 0; }
+  .hint { font-family: var(--font-mono); font-size: calc(0.17 * var(--u)); }
+  .motion-toggle { position: absolute; left: 0; bottom: 0; z-index: 3; }
 }
 
-.scene-menu ul { list-style: none; margin: 0; padding: 0; }
-.scene-menu a { display: flex; align-items: center; min-height: var(--nav-link-min-block-size); padding-inline: var(--space-3); color: var(--nav-link-color); border-inline-start: 4px solid transparent; }
-.scene-menu a[data-active] { border-inline-start-color: var(--nav-link-marker-active); text-decoration-thickness: 3px; }
-
-.stage { position: relative; aspect-ratio: var(--scene-aspect-ratio); align-self: start; }
-.stage > :not(.poster) { position: absolute !important; inset: 0; }
-.poster { display: block; width: 100%; height: 100%; overflow: visible; }
+.stage { filter: var(--stage-filter); }
+.poster { display: block; width: 100%; height: 100%; overflow: visible; opacity: 0; }
+/* Der Poster ist unbeleuchtet und weicht je Objekt von der 3D-Szene ab. Er ist nur Ersatz: bei fehlendem WebGL oder gescheiterter Szene, nach 4 s ohne Szene (Skript in Base.astro) und ohne JavaScript (noscript in Base.astro). */
+.stage[data-fallback] .poster, :root[data-late] .poster { opacity: 1; }
 .stage[data-ready] .poster { visibility: hidden; }
-.poster g[data-kind='static'] { color: var(--scene-static); }
-.poster g[data-kind='nav'] { color: var(--scene-object); }
-.poster g[data-active] { color: var(--scene-object-active); }
-.poster g[data-kind='nav'] polygon { stroke: var(--scene-edge); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* Boden des Posters an die beleuchtete 3D-Szene angleichen (Faktor je Palette, gemessen mit scripts/measure-poster-floor.mjs). */
+.poster g[data-tone^='plank'], .poster g[data-tone='dirt'] { filter: brightness(var(--poster-floor, 1)); }
+/* Startseite: Seite und Szene erscheinen gemeinsam (Layout bleibt, Inhalt bleibt im Baum und fokussierbar). */
+:root[data-scene='loading'] .page--home { opacity: 0; }
+/* Ladeanzeige: liegt außerhalb von .page--home, erscheint erst nach 150 ms und geht gemeinsam mit der Seite (visibility nimmt sie danach aus dem Zugänglichkeitsbaum). */
+.loader { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; opacity: 0; visibility: hidden; color: var(--color-text-muted); }
+.loader svg { width: 3rem; height: auto; fill: currentColor; overflow: visible; }
+:root[data-scene='loading'] .loader { opacity: 1; visibility: visible; animation: loader-in 200ms ease-out 150ms backwards; }
+@keyframes loader-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .loader { transition: opacity 300ms ease-out, visibility 0s linear 300ms; }
+  .vox-in { animation: vox-pulse 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.2s); }
+}
+@keyframes vox-pulse { 0%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-3px); opacity: 1; } }
+@media (forced-colors: active) { .loader { color: CanvasText; } }
+@media (prefers-reduced-motion: no-preference) {
+  .page--home { transition: opacity 300ms ease-out; }
+  /* Nur wenn die Szene sehr spät kommt (Poster schon sichtbar): Canvas blendet über dem Poster ein. */
+  :root[data-late] .stage canvas { opacity: 0; transition: opacity 300ms ease-out; }
+  :root[data-late] .stage[data-ready] canvas { opacity: 1; }
+  .stage[data-ready] .poster { transition: visibility 0s linear 300ms; }
+}
+.poster g[data-tone] { color: var(--tone); }
+.poster g[data-active] g[data-tone] { color: var(--scene-active); }
+.poster g[data-kind='nav'] polygon { stroke: var(--scene-edge); stroke-opacity: 0.55; stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .face-top { fill: currentColor; }
-.face-front { fill: color-mix(in srgb, currentColor 84%, black); }
-.face-side { fill: color-mix(in srgb, currentColor 68%, black); }
+.face-front { fill: color-mix(in srgb, currentColor 78%, black); }
+.face-side { fill: color-mix(in srgb, currentColor 58%, black); }
+.poster .glass { fill: var(--scene-glass); fill-opacity: 0.07; stroke: var(--scene-glass); stroke-opacity: 0.85; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.poster .glass-line { stroke: var(--scene-glass); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.poster g[data-kind='spool'][data-lit] polygon { stroke: var(--scene-active); stroke-opacity: 0.9; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.poster .floor-line { stroke: var(--scene-floor-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
+/* Seiten-Overlay (Lightbox) mit Terminal-Fenster */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.overlay { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--space-5); border: 0; background: transparent; color: var(--overlay-text); overflow: hidden; }
+.overlay[open] { display: grid; place-items: center; }
+.overlay::backdrop { background: color-mix(in srgb, var(--backdrop) 78%, transparent); backdrop-filter: blur(3px); }
+
+.pv {
+  --pv-yellow: var(--pv-accent);
+  position: relative; display: flex; flex-direction: column; width: min(100%, 62rem); max-height: 100%; min-height: 0;
+  background: var(--pv-bg); color: var(--pv-text);
+  border: 6px solid var(--pv-yellow); outline: 4px solid var(--pv-line); outline-offset: -10px;
+  box-shadow: 8px 8px 0 var(--pv-shadow-1), 14px 14px 0 var(--pv-shadow-2);
+  font-size: var(--font-size-body); line-height: 1.7;
+}
+.pv a { color: var(--pv-yellow); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+/* Klickfläche mindestens 44 px hoch, ohne Layout zu ändern (WCAG 2.5.8 / 2.5.5). */
+.pv a:not(.pv-close) { position: relative; }
+.pv a:not(.pv-close)::after { content: ''; position: absolute; inset-block: -0.7rem; inset-inline: -0.25rem; }
+.pv a:hover { color: var(--pv-strong); }
+.pv :focus-visible { outline: 3px solid var(--pv-focus); outline-offset: 3px; }
+.pv-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 1.25rem 0.35rem 1.5rem; margin: 0.6rem 0.6rem 0; border-bottom: 4px solid var(--pv-line); flex: none; }
+.pv-path { font-family: var(--font-mono); color: var(--pv-yellow); font-size: 1.05rem; }
+.pv-cursor { display: inline-block; width: 0.6em; height: 1.1em; margin-inline-start: 0.2em; vertical-align: -0.15em; background: var(--pv-yellow); }
+.pv-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--pv-yellow) !important; background: transparent; border: 0; cursor: pointer; text-decoration: none !important; }
+.pv-close:hover { background: color-mix(in srgb, var(--pv-yellow) 18%, transparent); }
+.pv-scroll { flex: 1; min-height: 0; overflow-y: auto; margin: 0 0.6rem 0.6rem; padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem); scrollbar-color: var(--pv-line) transparent; }
+.pv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-7); }
+.pv-greeting { margin: 0 0 var(--space-2); color: var(--pv-text); }
+.pv-title { margin: 0; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.1; color: var(--pv-strong); }
+.pv-subtitle { margin: var(--space-3) 0 0; color: var(--pv-muted); font-size: 1.1em; }
+.pv-photo { flex: none; width: clamp(5.5rem, 16vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--pv-line); background: var(--pv-line); }
+.pv-section { margin-bottom: var(--space-7); }
+.pv-h { margin: 0 0 var(--space-4); font: 400 clamp(1.5rem, 1.2rem + 1.2vw, 2rem) / 1.2 var(--font-mono); color: var(--pv-yellow); letter-spacing: 0.04em; text-shadow: 1px 0 0 currentColor; }
+.pv p { max-width: 70ch; }
+.pv-more { font-size: 1.1em; }
+.pv-timeline { display: grid; grid-template-columns: minmax(6rem, 13rem) 1fr; gap: var(--space-3) var(--space-5); margin: 0; }
+.pv-timeline dt { font-weight: 700; color: var(--pv-strong); }
+.pv-timeline dd { margin: 0; }
+.pv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.pv-list li { padding-inline-start: var(--space-4); border-inline-start: 4px solid var(--pv-line); }
+.pv-list h4, .pv-list h3 { margin: 0; font-size: 1.2em; color: var(--pv-strong); }
+.pv-list p { margin: 0; }
+.pv-meta { color: var(--pv-muted); font-family: var(--font-mono); font-size: 0.9em; }
+.pv-own { margin-top: var(--space-6); font-size: var(--font-size-small); }
+.pv-scrollhint { position: absolute; right: 1.6rem; bottom: 1.4rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; color: var(--pv-bg); background: var(--pv-accent); font-size: 1.2rem; pointer-events: none; }
+.pv--standalone { margin: 0 auto var(--space-6); width: min(100%, 62rem); }
+.pv--standalone .pv-scroll { overflow: visible; }
+body:has(dialog.overlay[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .pv-cursor { animation: pv-blink 1.1s steps(1) 4; }
+  .overlay[open] .pv { animation: overlay-in 220ms ease-out; }
+  .overlay[open]::backdrop { animation: overlay-fade 220ms ease-out; }
+}
+@keyframes pv-blink { 50% { opacity: 0; } }
+@keyframes overlay-in { from { opacity: 0; transform: translateY(1rem) scale(0.97); } }
+@keyframes overlay-fade { from { opacity: 0; } }
+@media (max-width: 51.99rem) {
+  .overlay { padding: 0; }
+  .overlay[open] { place-items: stretch; }
+  .pv { width: 100%; max-height: none; height: 100%; border-width: 4px; box-shadow: none; }
+  .pv-head { flex-direction: column-reverse; align-items: flex-start; margin-bottom: var(--space-6); }
+  .pv-timeline { grid-template-columns: 1fr; gap: 0; }
+  .pv-timeline dd { margin-bottom: var(--space-3); }
+  .pv--standalone { height: auto; }
+}
+@media (forced-colors: active) {
+  .pv { background: Canvas; border-color: CanvasText; outline-color: CanvasText; box-shadow: none; color: CanvasText; }
+  .pv a, .pv-path, .pv-h, .pv-close { color: LinkText !important; }
+  .pv-bar { border-color: CanvasText; }
+  .pv-cursor, .pv-scrollhint { background: CanvasText; color: Canvas; forced-color-adjust: none; }
+  .pv-photo { border-color: CanvasText; }
+  .pv-list li { border-color: CanvasText; }
+}
 
 @media (forced-colors: active) {
+  .intro, .intro h1, .hint { color: CanvasText; text-shadow: none; }
+  .poster .glass, .poster .glass-line, .poster .floor-line { stroke: CanvasText; fill: none; }
+  body.home-page { background: Canvas; }
   .poster polygon, .poster g[data-kind='nav'] polygon { fill: Canvas; stroke: CanvasText; stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .poster g[data-kind='nav'][data-active] polygon { stroke: Highlight; stroke-width: 3px; }
-  .scene-menu a { border-inline-start-color: Canvas; }
-  .scene-menu a[data-active] { border-inline-start-color: Highlight; }
 }
+
+/* Hauptnavigation: unsichtbare, fokussierbare Links über den fünf Objekten der Szene (Fläche und Umriss aus der Projektion). */
+.objects { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); container-type: size; pointer-events: none; z-index: 1; }
+.objects ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.obj {
+  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+  position: absolute; left: calc(50% + var(--ox) * var(--u)); top: calc(50% + var(--oy) * var(--u));
+  width: max(calc(var(--ow) * var(--u)), var(--min, 2.75rem)); height: max(calc(var(--oh) * var(--u)), var(--min, 2.75rem));
+  transform: translate(-50%, -50%); z-index: var(--oz);
+}
+.obj a { position: absolute; inset: 0; display: block; clip-path: var(--clip); pointer-events: auto; cursor: pointer; outline: none; }
+.obj-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; }
+.obj:has(a:focus-visible) .obj-ring { display: block; }
+.obj-ring polygon { fill: none; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.obj-ring-under { stroke: var(--color-bg); stroke-width: 7px; }
+.obj-ring-line { stroke: var(--color-focus); stroke-width: 3px; }
+@media (forced-colors: active) { .obj-ring-under { stroke: Canvas; } .obj-ring-line { stroke: Highlight; } }
+
+/* Filament-Regal: Klickflächen über den gezeichneten Spulen (Radiogruppe mit echten Radio-Knöpfen). */
+.shelf-layer { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); container-type: size; pointer-events: none; z-index: 2; }
+.shelf { position: absolute; inset: 0; }
+.spool, .shelf-zoom {
+  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+  position: absolute; left: calc(50% + var(--sx) * var(--u)); top: calc(50% + var(--sy) * var(--u));
+  transform: translate(-50%, -50%);
+}
+.spool { width: min(max(calc(var(--sw) * var(--u)), 1.5rem), calc(0.325 * var(--u))); height: max(calc(var(--sh) * var(--u)), 1.5rem); pointer-events: auto; cursor: pointer; border-radius: 0.3rem; }
+.spool input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.spool:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; }
+.shelf[data-passive] .spool { pointer-events: none; }
+.shelf-zoom { width: calc(3.6 * var(--u)); height: calc(0.9 * var(--u)); padding: 0; border: 0; background: transparent; pointer-events: auto; cursor: zoom-in; }
+.stage[data-zoomed] { pointer-events: none; }
+.shelf-layer[data-zoomed] .spool { width: calc(var(--sw) * var(--u)); }
+.objects[data-hidden] { visibility: hidden; }
+/* Überschrift bleibt im Zugänglichkeitsbaum (h1), nur nicht sichtbar. */
+.intro[data-hidden] { opacity: 0; pointer-events: none; }
+.shelf-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 70; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--color-surface); color: var(--color-text); border-top: 2px solid var(--color-border-strong); }
+.shelf-bar button { min-height: 2.75rem; padding: 0 var(--space-4); font: inherit; color: var(--color-text); background: transparent; border: 2px solid var(--color-border-strong); border-radius: 0.5rem; cursor: pointer; }
+/* Mobil: die Szene läuft randlos über die ganze Breite und ist leicht größer als der Bildschirm (der leere Rand des isometrischen Bildes wird abgeschnitten). */
+@media (max-width: 51.99rem) {
+  .home { overflow: clip; margin-inline: calc(-1 * var(--space-4)); grid-template-columns: minmax(0, 1fr); }
+  .intro, .motion-toggle { margin-inline: var(--space-4); }
+  .stage, .shelf-layer, .objects, .share-layer { width: 110%; justify-self: center; }
+  .obj { width: max(calc(var(--ow) * var(--u)), var(--min-small, 2.75rem)); height: max(calc(var(--oh) * var(--u)), var(--min-small, 2.75rem)); }
+}
+@media (min-width: 52rem) { .shelf-layer, .objects, .share-layer { position: absolute; inset: 0; aspect-ratio: auto; } }
+@media (prefers-reduced-motion: no-preference) { .stage, .shelf-layer { transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1); } }
+@media (forced-colors: active) { .spool:has(input:focus-visible) { outline-color: Highlight; } }
+
+/* Teilen-Schild: unsichtbarer Button über dem Voxel-Schild an der linken Wand (Fläche und Umriss aus der Projektion, wie bei den Objekten). */
+.share-layer { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); container-type: size; pointer-events: none; z-index: 3; }
+.share-layer[data-hidden] { visibility: hidden; }
+@media (min-width: 52rem) { .share-layer { position: absolute; inset: 0; aspect-ratio: auto; } }
+.share {
+  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+  position: absolute; left: calc(50% + var(--sx) * var(--u)); top: calc(50% + var(--sy) * var(--u));
+  width: max(calc(var(--sw) * var(--u)), 2.75rem); height: max(calc(var(--sh) * var(--u)), 2.75rem);
+  transform: translate(-50%, -50%);
+}
+.share-btn { position: absolute; inset: 0; margin: 0; padding: 0; border: 0; background: none; clip-path: var(--sclip); pointer-events: auto; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.share:has(.share-btn:focus-visible) .share-ring { display: block; }
+.share-toast { position: absolute; left: 50%; top: calc(100% + 0.25rem); z-index: 1; transform: translateX(-50%); width: max-content; max-width: min(18rem, 80vw); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-strong); border-radius: 0.5rem; background: var(--color-surface); color: var(--color-text); font-size: var(--font-size-small); line-height: 1.4; text-align: center; pointer-events: none; opacity: 0; visibility: hidden; }
+.share-toast[data-show] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .share-toast { transition: opacity 160ms ease-out, visibility 0s linear 160ms; }
+  .share-toast[data-show] { transition-delay: 0s; }
+}
+@media (forced-colors: active) { .share-toast { background: Canvas; color: CanvasText; border-color: CanvasText; } }

@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { MOCK } from '../data/mock';
-import { NAV_ITEMS, type Locale, type NavId } from '../data/nav';
+import { PageView } from './scene-nav/PageView';
+import { SEO } from '../data/summary';
+import type { Locale, NavId } from '../data/nav';
 
 const { locale, id } = Astro.props as { locale: Locale; id: NavId };
-const label = NAV_ITEMS.find((item) => item.id === id)?.label[locale] ?? id;
 ---
 
-<Base locale={locale} title={`${label} · Portfolio`} current={id}>
-  <h1>{label}</h1>
-  <p>{MOCK[id][locale]}</p>
+<Base locale={locale} title={SEO[id][locale].title} current={id} description={SEO[id][locale].description}>
+  <PageView id={id} locale={locale} standalone headingId="page-title" />
 </Base>

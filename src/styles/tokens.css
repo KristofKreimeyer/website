@@ -14,42 +14,41 @@
   --font-size-h2: clamp(1.4375rem, 1.2174rem + 0.9783vw, 2rem);
   --font-size-h1: clamp(1.875rem, 1.4348rem + 1.9565vw, 3rem);
 
-  /* Semantic: Light */
-  color-scheme: light dark;
-  --color-bg: var(--n50);
-  --color-surface: var(--n0);
-  --color-text: var(--n900);
-  --color-text-muted: var(--n600);
-  --color-link: var(--p800);
-  --color-border-strong: var(--n500);
-  --color-border-subtle: var(--n100);
-  --color-focus: var(--p700);
-  --scene-static: var(--n100);
-  --scene-object: var(--n300);
-  --scene-object-active: var(--p700);
-  --scene-edge: var(--n500);
+  /* Semantik: Standard ist die Palette „Waldnacht"; alle Paletten stehen in src/data/palettes.ts
+     und werden von Base.astro als :root[data-palette=…] ausgegeben. */
+  color-scheme: dark;
+  --color-bg: #14261f;
+  --color-surface: #0f1d18;
+  --color-text: #f6efe3;
+  --color-text-strong: #ffffff;
+  --color-text-muted: #cdd8cc;
+  --color-link: #ffb59a;
+  --color-border-strong: #7fae9c;
+  --color-border-subtle: #24473a;
+  --color-focus: #ffe0a3;
+  --stage-filter: none; --scene-light: 1; --pv-strong: #ffffff;
+  --wall-shadow: 0 0 0.5em color-mix(in srgb, #9fe3cb 55%, transparent);
+  /* Szene: immer die Nachtfarben, unabhängig vom Farbschema */
+  --scene-dirt: #1f130c; --scene-grass: #3f8f3f; --scene-wood: #8c5b34; --scene-metal: #b6c2b8;
+  --scene-screen: #5fc4ae; --scene-book: #d9503a; --scene-cream: #f1e8d4; --scene-chair: #2fa3ad;
+  --scene-cabinet: #4c7a6c; --scene-accent: #ffb347; --scene-lamp: #ffd27a;
+  --scene-screenLine: #eafff7; --scene-fur: #d98f4e; --scene-furLight: #f6e3c4; --scene-ink: #1d2420; --scene-plant: #4fae52; --scene-white: #f3eee3; --scene-inkLight: #4e5b53; --scene-keys: #d8dccb; --scene-checker: #26332d; --scene-plank: #8d5a30; --scene-plankLight: #a06838; --scene-plankDark: #764a28; --scene-plankMid: #96602f; --scene-rug: #2c4a40; --scene-rugLight: #5b8c78; --scene-furDark: #a8642f; --scene-rugAccent: #b2603f; --scene-pot: #a8603c; --scene-frame: #d9c19a; --scene-art: #3a6f8f; --scene-shelf: #6e4528; --scene-leafLight: #7fc45a;
+  --scene-leaf: #e07a1f; --scene-leafDark: #b2431a;
+  --scene-active: #ff8f6b;
+  --scene-edge: #e6f3ec;
+  --scene-glass: #9fe3cb;
+  --scene-floor-grid: #4f8f7a;
+  --scene-flower-0: #ff86ad; --scene-flower-1: #ffd75e; --scene-flower-2: #f4f4ff; --scene-flower-3: #ff9a4d;
+  --scene-tuft-0: #3f8f3f; --scene-tuft-1: #52a548; --scene-tuft-2: #2f7a37;
 
   /* Component */
   --nav-link-color: var(--color-link);
-  --nav-link-marker-active: var(--color-link);
+  --nav-link-marker-active: var(--scene-active);
   --nav-link-min-block-size: 2.75rem;
   --focus-ring: 3px solid var(--color-focus);
   --focus-ring-offset: 2px;
-  --scene-aspect-ratio: 4 / 3;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: var(--n950);
-    --color-surface: var(--n900);
-    --color-text: var(--n100);
-    --color-text-muted: var(--n300);
-    --color-link: var(--p200);
-    --color-border-subtle: var(--n800);
-    --color-focus: var(--p300);
-    --scene-static: var(--n800);
-    --scene-object: var(--n600);
-    --scene-object-active: var(--p300);
-    --scene-edge: var(--n400);
-  }
+  /* Palette (Waldnacht): Szene, Startseite, Overlay */
+  --scene-sky: #7fb59f; --scene-moon: #b5d8c8;
+  --home-glow: #24473a; --home-edge: #0e1c17; --backdrop: #07110d; --overlay-text: #f6efe3;
+  --pv-bg: #0f1d18; --pv-line: #3f7563; --pv-accent: #ffb59a; --pv-text: #f6efe3; --pv-muted: #cdd8cc; --pv-focus: #ffffff; --pv-shadow-1: #040a07; --pv-shadow-2: #07100c;
 }

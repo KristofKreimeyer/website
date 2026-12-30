@@ -1,0 +1,35 @@
+# Kristof Kreimeyer
+
+> Portfolio von Kristof Kreimeyer: Frontend-Entwicklung mit React und TypeScript, mit Schwerpunkt auf Barrierefreiheit nach WCAG 2.2, schnellen Webseiten und sauberer Architektur. Alle Seiten gibt es auf Deutsch und Englisch.
+
+Kristof Kreimeyer entwickelt Weboberflächen mit React und TypeScript. Ausgangspunkt ist semantisches HTML, Tastaturbedienung, Fokusführung, Kontrast und reduzierte Bewegung werden von Anfang an mitgeplant. Diese Website ist zugleich die Fallstudie: Die Navigation ist ein isometrisches Voxel-Zimmer in three.js und bleibt mit Tastatur, Screenreader und ohne JavaScript nutzbar.
+
+## Deutsch
+
+- [Startseite](https://kristof-kreimeyer.de/): Einstieg über die 3D-Navigation, alle Bereiche verlinkt
+- [Über mich](https://kristof-kreimeyer.de/about/): Arbeitsweise und Schwerpunkte (Barrierefreiheit, React und TypeScript, Architektur, Performance)
+- [Projekte](https://kristof-kreimeyer.de/projects/): Fallstudie zu diesem Portfolio mit Messwerten, dazu das Basketball-Managerspiel in Entwicklung (TypeScript, Cloudflare Workers) und die frühere Terminal-Version „Console“ (React, TypeScript, Vite, Tailwind CSS)
+- [Texte](https://kristof-kreimeyer.de/writing/): Notizen zu semantischem HTML, Fokus, Kontrast und TypeScript
+- [Labor](https://kristof-kreimeyer.de/lab/): Experimente mit three.js, Farbpaletten und CSS
+- [Kontakt](https://kristof-kreimeyer.de/contact/): Themen für Anfragen und Austausch
+
+## English
+
+- [Home](https://kristof-kreimeyer.de/en/): entry via the 3D navigation, all sections linked
+- [About](https://kristof-kreimeyer.de/en/about/): working approach and focus areas (accessibility, React and TypeScript, architecture, performance)
+- [Projects](https://kristof-kreimeyer.de/en/projects/): case study of this portfolio with metrics, plus the basketball manager game in development (TypeScript, Cloudflare Workers) and the previous terminal version “Console” (React, TypeScript, Vite, Tailwind CSS)
+- [Writing](https://kristof-kreimeyer.de/en/writing/): notes on semantic HTML, focus, contrast and TypeScript
+- [Lab](https://kristof-kreimeyer.de/en/lab/): experiments with three.js, colour palettes and CSS
+- [Contact](https://kristof-kreimeyer.de/en/contact/): topics for enquiries and conversation
+
+## Kontakt und Profile
+
+- E-Mail: kontakt@kristof-kreimeyer.de
+- [LinkedIn](https://www.linkedin.com/in/kristof-kreimeyer)
+- [GitHub](https://github.com/KristofKreimeyer)
+- [Basketball-Managerspiel / basketball manager game](https://github.com/KristofKreimeyer/basketball): Browserspiel in Entwicklung, Quellcode auf GitHub
+- [Console, frühere Version dieser Website / previous version of this website](https://github.com/KristofKreimeyer/console): Terminal-Portfolio, Quellcode auf GitHub
+
+## Optional
+
+- [Sitemap](https://kristof-kreimeyer.de/sitemap-index.xml)

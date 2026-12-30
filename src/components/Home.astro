@@ -1,18 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SceneNav } from './scene-nav/SceneNav';
-import type { Locale } from '../data/nav';
+import { BLURB, SEO, SUMMARY } from '../data/summary';
+import { NAV_ITEMS, type Locale } from '../data/nav';
 
 const { locale } = Astro.props as { locale: Locale };
 const de = locale === 'de';
+const pages = NAV_ITEMS.map(({ id, label }) => ({ id, title: label[locale], text: SUMMARY[id][locale], blurb: BLURB[id][locale] }));
 ---
 
-<Base locale={locale} title="Portfolio">
+<Base locale={locale} title={SEO.home[locale].title} description={SEO.home[locale].description} home>
   <div class="home">
-    <div class="intro">
-      <h1>{de ? 'Name Platzhalter' : 'Name placeholder'}</h1>
-      <p>{de ? 'Ein Satz zu Barrierefreiheit, React und TypeScript.' : 'One sentence about accessibility, React and TypeScript.'}</p>
-    </div>
-    <SceneNav locale={locale} client:load />
+    <SceneNav
+      locale={locale}
+      pages={pages}
+      title="Kristof Kreimeyer"
+      tagline={de ? 'Frontend-Entwicklung mit Fokus auf Barrierefreiheit, React und TypeScript.' : 'Frontend development with a focus on accessibility, React and TypeScript.'}
+      hint={de ? 'Bewege die Maus über ein Objekt, um das Ziel zu sehen. Klicke, um es zu öffnen.' : 'Hover over an object to see where it leads. Click to open it.'}
+      client:load
+    />
   </div>
 </Base>
+
+{/*
+  Klicks, bevor die Insel geladen ist, würden sonst die Einzelseite öffnen.
+  Sie werden gemerkt und von SceneNav nach dem Laden als Overlay geöffnet.
+  Falls die Insel gar nicht startet, folgt nach 4 s der normale Link.
+*/}
+<script is:inline>
+  (() => {
+    const w = window;
+    w.__sceneNav = { ready: false, pending: null };
+    document.addEventListener('click', (event) => {
+      if (w.__sceneNav.ready || event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[data-nav]') : null;
+      if (!link) return;
+      event.preventDefault();
+      w.__sceneNav.pending = link.dataset.nav;
+      setTimeout(() => {
+        if (!w.__sceneNav.ready) w.location.assign(link.href);
+      }, 4000);
+    });
+  })();
+</script>
