@@ -1,11 +1,28 @@
 :root {
   /* Primitives */
-  --n0: #ffffff; --n50: #f4f6f7; --n100: #e8ecee; --n300: #b9c2c7; --n400: #8a969d; --n500: #69767e;
-  --n600: #48535b; --n800: #252e34; --n900: #171e23; --n950: #0f1418;
-  --p200: #a9dbe3; --p300: #7cc5d1; --p700: #0d5663; --p800: #0a434e;
+  --n0: #ffffff;
+  --n50: #f4f6f7;
+  --n100: #e8ecee;
+  --n300: #b9c2c7;
+  --n400: #8a969d;
+  --n500: #69767e;
+  --n600: #48535b;
+  --n800: #252e34;
+  --n900: #171e23;
+  --n950: #0f1418;
+  --p200: #a9dbe3;
+  --p300: #7cc5d1;
+  --p700: #0d5663;
+  --p800: #0a434e;
 
-  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
-  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
 
   --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -26,20 +43,57 @@
   --color-border-strong: #7fae9c;
   --color-border-subtle: #24473a;
   --color-focus: #ffe0a3;
-  --stage-filter: none; --scene-light: 1; --pv-strong: #ffffff;
+  --stage-filter: none;
+  --scene-light: 1;
+  --pv-strong: #ffffff;
   --wall-shadow: 0 0 0.5em color-mix(in srgb, #9fe3cb 55%, transparent);
   /* Szene: immer die Nachtfarben, unabhängig vom Farbschema */
-  --scene-dirt: #1f130c; --scene-grass: #3f8f3f; --scene-wood: #8c5b34; --scene-metal: #b6c2b8;
-  --scene-screen: #5fc4ae; --scene-book: #d9503a; --scene-cream: #f1e8d4; --scene-chair: #2fa3ad;
-  --scene-cabinet: #4c7a6c; --scene-accent: #ffb347; --scene-lamp: #ffd27a;
-  --scene-screenLine: #eafff7; --scene-fur: #d98f4e; --scene-furLight: #f6e3c4; --scene-ink: #1d2420; --scene-plant: #4fae52; --scene-white: #f3eee3; --scene-inkLight: #4e5b53; --scene-keys: #d8dccb; --scene-checker: #26332d; --scene-plank: #8d5a30; --scene-plankLight: #a06838; --scene-plankDark: #764a28; --scene-plankMid: #96602f; --scene-rug: #2c4a40; --scene-rugLight: #5b8c78; --scene-furDark: #a8642f; --scene-rugAccent: #b2603f; --scene-pot: #a8603c; --scene-frame: #d9c19a; --scene-art: #3a6f8f; --scene-shelf: #6e4528; --scene-leafLight: #7fc45a;
-  --scene-leaf: #e07a1f; --scene-leafDark: #b2431a;
+  --scene-dirt: #1f130c;
+  --scene-grass: #3f8f3f;
+  --scene-wood: #8c5b34;
+  --scene-metal: #b6c2b8;
+  --scene-screen: #5fc4ae;
+  --scene-book: #d9503a;
+  --scene-cream: #f1e8d4;
+  --scene-chair: #2fa3ad;
+  --scene-cabinet: #4c7a6c;
+  --scene-accent: #ffb347;
+  --scene-lamp: #ffd27a;
+  --scene-screenLine: #eafff7;
+  --scene-fur: #d98f4e;
+  --scene-furLight: #f6e3c4;
+  --scene-ink: #1d2420;
+  --scene-plant: #4fae52;
+  --scene-white: #f3eee3;
+  --scene-inkLight: #4e5b53;
+  --scene-keys: #d8dccb;
+  --scene-checker: #26332d;
+  --scene-plank: #8d5a30;
+  --scene-plankLight: #a06838;
+  --scene-plankDark: #764a28;
+  --scene-plankMid: #96602f;
+  --scene-rug: #2c4a40;
+  --scene-rugLight: #5b8c78;
+  --scene-furDark: #a8642f;
+  --scene-rugAccent: #b2603f;
+  --scene-pot: #a8603c;
+  --scene-frame: #d9c19a;
+  --scene-art: #3a6f8f;
+  --scene-shelf: #6e4528;
+  --scene-leafLight: #7fc45a;
+  --scene-leaf: #e07a1f;
+  --scene-leafDark: #b2431a;
   --scene-active: #ff8f6b;
   --scene-edge: #e6f3ec;
   --scene-glass: #9fe3cb;
   --scene-floor-grid: #4f8f7a;
-  --scene-flower-0: #ff86ad; --scene-flower-1: #ffd75e; --scene-flower-2: #f4f4ff; --scene-flower-3: #ff9a4d;
-  --scene-tuft-0: #3f8f3f; --scene-tuft-1: #52a548; --scene-tuft-2: #2f7a37;
+  --scene-flower-0: #ff86ad;
+  --scene-flower-1: #ffd75e;
+  --scene-flower-2: #f4f4ff;
+  --scene-flower-3: #ff9a4d;
+  --scene-tuft-0: #3f8f3f;
+  --scene-tuft-1: #52a548;
+  --scene-tuft-2: #2f7a37;
 
   /* Component */
   --nav-link-color: var(--color-link);
@@ -48,7 +102,18 @@
   --focus-ring: 3px solid var(--color-focus);
   --focus-ring-offset: 2px;
   /* Palette (Waldnacht): Szene, Startseite, Overlay */
-  --scene-sky: #7fb59f; --scene-moon: #b5d8c8;
-  --home-glow: #24473a; --home-edge: #0e1c17; --backdrop: #07110d; --overlay-text: #f6efe3;
-  --pv-bg: #0f1d18; --pv-line: #3f7563; --pv-accent: #ffb59a; --pv-text: #f6efe3; --pv-muted: #cdd8cc; --pv-focus: #ffffff; --pv-shadow-1: #040a07; --pv-shadow-2: #07100c;
+  --scene-sky: #7fb59f;
+  --scene-moon: #b5d8c8;
+  --home-glow: #24473a;
+  --home-edge: #0e1c17;
+  --backdrop: #07110d;
+  --overlay-text: #f6efe3;
+  --pv-bg: #0f1d18;
+  --pv-line: #3f7563;
+  --pv-accent: #ffb59a;
+  --pv-text: #f6efe3;
+  --pv-muted: #cdd8cc;
+  --pv-focus: #ffffff;
+  --pv-shadow-1: #040a07;
+  --pv-shadow-2: #07100c;
 }

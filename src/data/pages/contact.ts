@@ -11,7 +11,9 @@ export const CONTACT: Readonly<Record<Locale, PageContent>> = {
       {
         heading: 'Worum es gehen kann',
         kind: 'text',
-        paragraphs: ['Ich freue mich über Fragen, Austausch und Anfragen zu Frontend-Entwicklung mit React und TypeScript sowie zu barrierefreien Weboberflächen nach WCAG 2.2.'],
+        paragraphs: [
+          'Ich freue mich über Fragen, Austausch und Anfragen zu Frontend-Entwicklung mit React und TypeScript sowie zu barrierefreien Weboberflächen nach WCAG 2.2.',
+        ],
       },
       {
         heading: 'Kanäle',
@@ -33,7 +35,9 @@ export const CONTACT: Readonly<Record<Locale, PageContent>> = {
       {
         heading: 'What to get in touch about',
         kind: 'text',
-        paragraphs: ['I am happy to hear about questions, conversation and enquiries on frontend development with React and TypeScript and on accessible web interfaces under WCAG 2.2.'],
+        paragraphs: [
+          'I am happy to hear about questions, conversation and enquiries on frontend development with React and TypeScript and on accessible web interfaces under WCAG 2.2.',
+        ],
       },
       {
         heading: 'Channels',

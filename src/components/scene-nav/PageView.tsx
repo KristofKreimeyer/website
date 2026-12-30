@@ -165,7 +165,15 @@ export function PageView({ id, locale, onClose, onNavigate, headingId = 'overlay
               <ul className="pv-list">
                 {section.items.map((item) => (
                   <li key={item.title}>
-                    <Item>{item.href ? <Link href={item.href} locale={locale}>{item.title}</Link> : item.title}</Item>
+                    <Item>
+                      {item.href ? (
+                        <Link href={item.href} locale={locale}>
+                          {item.title}
+                        </Link>
+                      ) : (
+                        item.title
+                      )}
+                    </Item>
                     <p className="pv-meta">{item.meta}</p>
                     <p>{item.text}</p>
                   </li>
@@ -180,7 +188,11 @@ export function PageView({ id, locale, onClose, onNavigate, headingId = 'overlay
           </p>
         )}
       </div>
-      {more && <span className="pv-scrollhint" aria-hidden="true">▼</span>}
+      {more && (
+        <span className="pv-scrollhint" aria-hidden="true">
+          ▼
+        </span>
+      )}
     </div>
   );
 }

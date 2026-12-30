@@ -3,7 +3,10 @@ import { projectPoint } from '../../data/projection';
 import type { NavId } from '../../data/nav';
 import { SPOOLS } from '../../data/shelf';
 
-const pt = (p: Vec3) => projectPoint(p).map((n) => n.toFixed(3)).join(',');
+const pt = (p: Vec3) =>
+  projectPoint(p)
+    .map((n) => n.toFixed(3))
+    .join(',');
 
 function faces({ at: [x, y, z], size: [w, h, d] }: Box, [lx, ly, lz]: Vec3) {
   const [x0, x1, y0, y1, z0, z1] = [x + lx - w / 2, x + lx + w / 2, y + ly - h / 2, y + ly + h / 2, z + lz - d / 2, z + lz + d / 2];
@@ -17,12 +20,34 @@ function faces({ at: [x, y, z], size: [w, h, d] }: Box, [lx, ly, lz]: Vec3) {
 
 const { x0, x1, z0, z1, wallHeight: h } = BOUNDS;
 const WALLS = [
-  [[x0, 0, z0], [x0, 0, z1], [x0, h, z1], [x0, h, z0]],
-  [[x0, 0, z0], [x1, 0, z0], [x1, h, z0], [x0, h, z0]],
+  [
+    [x0, 0, z0],
+    [x0, 0, z1],
+    [x0, h, z1],
+    [x0, h, z0],
+  ],
+  [
+    [x0, 0, z0],
+    [x1, 0, z0],
+    [x1, h, z0],
+    [x0, h, z0],
+  ],
 ] as const satisfies readonly (readonly Vec3[])[];
 
 /** Statisches Bild derselben Szene (Fallback und Platzhalter bis zum Laden der 3D-Szene). */
-export function Poster({ activeId, lift, shareActive, spoolActive, spoolHover }: { activeId: NavId | null; lift: number; shareActive: boolean; spoolActive: number; spoolHover: number | null }) {
+export function Poster({
+  activeId,
+  lift,
+  shareActive,
+  spoolActive,
+  spoolHover,
+}: {
+  activeId: NavId | null;
+  lift: number;
+  shareActive: boolean;
+  spoolActive: number;
+  spoolHover: number | null;
+}) {
   return (
     <svg
       className="poster"

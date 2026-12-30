@@ -16,5 +16,4 @@ export const NAV_ITEMS = [
 
 export const homeFor = (locale: Locale): string => (locale === 'de' ? '/' : '/en/');
 
-export const hrefFor = (id: NavId, locale: Locale): string =>
-  locale === 'de' ? `/${id}/` : `/en/${id}/`;
+export const hrefFor = (id: NavId, locale: Locale): string => (locale === 'de' ? `/${id}/` : `/en/${id}/`);

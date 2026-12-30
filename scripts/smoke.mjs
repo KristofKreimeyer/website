@@ -18,7 +18,11 @@ const stop = () => server.kill();
 process.on('exit', stop);
 
 for (let i = 0; i < 60; i++) {
-  try { if ((await fetch(BASE)).ok) break; } catch { /* Server startet noch */ }
+  try {
+    if ((await fetch(BASE)).ok) break;
+  } catch {
+    /* Server startet noch */
+  }
   await new Promise((r) => setTimeout(r, 500));
 }
 
@@ -37,7 +41,9 @@ for (const [name, opts] of setups) {
     await page.goto(BASE + path, { waitUntil: 'networkidle' });
     await page.waitForTimeout(2500);
     await page.evaluate(axeSource);
-    const result = await page.evaluate(() => globalThis.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
+    const result = await page.evaluate(() =>
+      globalThis.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }),
+    );
     const bad = result.violations.length + errors.length;
     failures += bad;
     console.log(`${bad ? 'FAIL' : 'ok  '} ${name} ${path} axe=${result.violations.length} pageerrors=${errors.length}`);
@@ -51,7 +57,10 @@ for (const [name, opts] of setups) {
 
 // --- Bedienung: Hover, Tastatur, Overlay mit Verlauf, Palettenregal, Zoom auf Mobil ---
 const checks = [];
-const expect = (name, ok, info = '') => { checks.push(ok); console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ' ' + info}`); };
+const expect = (name, ok, info = '') => {
+  checks.push(ok);
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : ' ' + info}`);
+};
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 {
@@ -90,14 +99,22 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let i = 0; i < 20; i++) {
     const d = await page.evaluate(() => {
       const e = document.activeElement;
-      return e.dataset.nav ?? (e.matches('.shelf input') ? 'spool:' + e.value : e.matches('.share-btn') ? 'share' : e.tagName.toLowerCase() + '.' + e.className);
+      return (
+        e.dataset.nav ?? (e.matches('.shelf input') ? 'spool:' + e.value : e.matches('.share-btn') ? 'share' : e.tagName.toLowerCase() + '.' + e.className)
+      );
     });
     order.push(d);
     await page.keyboard.press('Tab');
   }
   console.log('    Tab-Reihenfolge:', order.join(' > '));
-  const iNav = order.indexOf('contact'), iShelf = order.findIndex((o) => o.startsWith('spool:')), iShare = order.indexOf('share');
-  expect('Tab: Objekte vor Regal vor Teilen', order.slice(order.indexOf('about'), order.indexOf('about') + 5).join() === 'about,projects,writing,lab,contact' && iNav < iShelf && iShelf < iShare, order.join());
+  const iNav = order.indexOf('contact'),
+    iShelf = order.findIndex((o) => o.startsWith('spool:')),
+    iShare = order.indexOf('share');
+  expect(
+    'Tab: Objekte vor Regal vor Teilen',
+    order.slice(order.indexOf('about'), order.indexOf('about') + 5).join() === 'about,projects,writing,lab,contact' && iNav < iShelf && iShelf < iShare,
+    order.join(),
+  );
 
   // Tastatur-Fokus auf Objekt zeigt Detail, Enter öffnet Overlay mit Adresse, Esc geht zurück
   await page.focus('a[data-nav="projects"]');

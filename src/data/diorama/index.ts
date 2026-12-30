@@ -11,9 +11,7 @@ import { SHARE_PART } from './objects/share';
 import { WALL_PARTS } from './objects/wall';
 
 export type { Anim, Box, Part, Tone, Vec3 } from './types';
-export {
-  ACTIVE_LIFT, BOUNDS, FLOOR_Y, LAMP_LIGHT, MUG_TOP, RUG_CENTER, SCENE_OFFSET, WORLD_HEIGHT, WORLD_WIDTH, rng,
-} from './world';
+export { ACTIVE_LIFT, BOUNDS, FLOOR_Y, LAMP_LIGHT, MUG_TOP, RUG_CENTER, SCENE_OFFSET, WORLD_HEIGHT, WORLD_WIDTH, rng } from './world';
 export { floorLines, wallLines } from './lines';
 export { SHARE_AT, SHARE_BOXES, SHARE_LIFT } from './objects/share';
 

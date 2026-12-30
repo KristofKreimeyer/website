@@ -28,9 +28,11 @@ export function voxelize(boxes: readonly Box[], defaultTone: Tone, seed = 1): Vo
     const hi = [0, 1, 2].map((a) => at[a]! + size[a]! / 2);
     const range = (a: number) => [Math.ceil(lo[a]! / VOXEL - 0.5), Math.ceil(hi[a]! / VOXEL - 0.5) - 1] as const;
     const [[i0, i1], [j0, j1], [k0, k1]] = [range(0), range(1), range(2)];
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (let k = k0; k <= k1; k++) {
-      cells.set(key(i, j, k), { i, j, k, tone: tone ?? defaultTone });
-    }
+    for (let i = i0; i <= i1; i++)
+      for (let j = j0; j <= j1; j++)
+        for (let k = k0; k <= k1; k++) {
+          cells.set(key(i, j, k), { i, j, k, tone: tone ?? defaultTone });
+        }
   }
 
   const has = (i: number, j: number, k: number) => cells.has(key(i, j, k));

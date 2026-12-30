@@ -22,7 +22,6 @@ export const RUG_CENTER: Vec3 = [0.5, 0, 1.5];
 /** Hilfsfunktion für lesbare Tabellen. */
 export const box = (at: Vec3, size: Vec3, tone?: Tone): Box => ({ at, size, ...(tone ? { tone } : {}) });
 
-
 /** Selbe Zufallsfolge bei jedem Start (kein Flackern zwischen Server und Client). */
 export function rng(seed: number): () => number {
   let s = seed >>> 0;

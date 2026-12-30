@@ -2,12 +2,41 @@ import type { NavId } from '../nav';
 
 export type Vec3 = readonly [number, number, number];
 export type Tone =
-  | 'dirt' | 'grass' | 'wood' | 'metal' | 'screen' | 'book' | 'cream'
-  | 'chair' | 'cabinet' | 'accent' | 'lamp' | 'leaf' | 'leafDark'
-  | 'screenLine' | 'fur' | 'furLight' | 'ink' | 'plant'
-  | 'white' | 'inkLight' | 'keys' | 'checker'
-  | 'plankMid' | 'plank' | 'plankLight' | 'plankDark' | 'rug' | 'rugLight' | 'furDark'
-  | 'rugAccent' | 'pot' | 'frame' | 'art' | 'shelf' | 'leafLight';
+  | 'dirt'
+  | 'grass'
+  | 'wood'
+  | 'metal'
+  | 'screen'
+  | 'book'
+  | 'cream'
+  | 'chair'
+  | 'cabinet'
+  | 'accent'
+  | 'lamp'
+  | 'leaf'
+  | 'leafDark'
+  | 'screenLine'
+  | 'fur'
+  | 'furLight'
+  | 'ink'
+  | 'plant'
+  | 'white'
+  | 'inkLight'
+  | 'keys'
+  | 'checker'
+  | 'plankMid'
+  | 'plank'
+  | 'plankLight'
+  | 'plankDark'
+  | 'rug'
+  | 'rugLight'
+  | 'furDark'
+  | 'rugAccent'
+  | 'pot'
+  | 'frame'
+  | 'art'
+  | 'shelf'
+  | 'leafLight';
 
 export interface Box {
   readonly at: Vec3;

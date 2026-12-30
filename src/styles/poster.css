@@ -1,37 +1,143 @@
-.stage { filter: var(--stage-filter); }
-.poster { display: block; width: 100%; height: 100%; overflow: visible; opacity: 0; }
+.stage {
+  filter: var(--stage-filter);
+}
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+}
 /* Der Poster ist unbeleuchtet und weicht je Objekt von der 3D-Szene ab. Er ist nur Ersatz: bei fehlendem WebGL oder gescheiterter Szene, nach 4 s ohne Szene (Skript in Base.astro) und ohne JavaScript (noscript in Base.astro). */
-.stage[data-fallback] .poster, :root[data-late] .poster { opacity: 1; }
-.stage[data-ready] .poster { visibility: hidden; }
+.stage[data-fallback] .poster,
+:root[data-late] .poster {
+  opacity: 1;
+}
+.stage[data-ready] .poster {
+  visibility: hidden;
+}
 /* Boden des Posters an die beleuchtete 3D-Szene angleichen (Faktor je Palette, gemessen mit scripts/measure-poster-floor.mjs). */
-.poster g[data-tone^='plank'], .poster g[data-tone='dirt'] { filter: brightness(var(--poster-floor, 1)); }
+.poster g[data-tone^='plank'],
+.poster g[data-tone='dirt'] {
+  filter: brightness(var(--poster-floor, 1));
+}
 /* Startseite: Seite und Szene erscheinen gemeinsam (Layout bleibt, Inhalt bleibt im Baum und fokussierbar). */
-:root[data-scene='loading'] .page--home { opacity: 0; }
+:root[data-scene='loading'] .page--home {
+  opacity: 0;
+}
 /* Ladeanzeige: liegt außerhalb von .page--home, erscheint erst nach 150 ms und geht gemeinsam mit der Seite (visibility nimmt sie danach aus dem Zugänglichkeitsbaum). */
-.loader { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; opacity: 0; visibility: hidden; color: var(--color-text-muted); }
-.loader svg { width: 3rem; height: auto; fill: currentColor; overflow: visible; }
-:root[data-scene='loading'] .loader { opacity: 1; visibility: visible; animation: loader-in 200ms ease-out 150ms backwards; }
-@keyframes loader-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: no-preference) {
-  .loader { transition: opacity 300ms ease-out, visibility 0s linear 300ms; }
-  .vox-in { animation: vox-pulse 1.2s ease-in-out infinite; animation-delay: calc(var(--i) * 0.2s); }
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  color: var(--color-text-muted);
 }
-@keyframes vox-pulse { 0%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-3px); opacity: 1; } }
-@media (forced-colors: active) { .loader { color: CanvasText; } }
+.loader svg {
+  width: 3rem;
+  height: auto;
+  fill: currentColor;
+  overflow: visible;
+}
+:root[data-scene='loading'] .loader {
+  opacity: 1;
+  visibility: visible;
+  animation: loader-in 200ms ease-out 150ms backwards;
+}
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .page--home { transition: opacity 300ms ease-out; }
+  .loader {
+    transition:
+      opacity 300ms ease-out,
+      visibility 0s linear 300ms;
+  }
+  .vox-in {
+    animation: vox-pulse 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.2s);
+  }
+}
+@keyframes vox-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@media (forced-colors: active) {
+  .loader {
+    color: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page--home {
+    transition: opacity 300ms ease-out;
+  }
   /* Nur wenn die Szene sehr spät kommt (Poster schon sichtbar): Canvas blendet über dem Poster ein. */
-  :root[data-late] .stage canvas { opacity: 0; transition: opacity 300ms ease-out; }
-  :root[data-late] .stage[data-ready] canvas { opacity: 1; }
-  .stage[data-ready] .poster { transition: visibility 0s linear 300ms; }
+  :root[data-late] .stage canvas {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+  :root[data-late] .stage[data-ready] canvas {
+    opacity: 1;
+  }
+  .stage[data-ready] .poster {
+    transition: visibility 0s linear 300ms;
+  }
 }
-.poster g[data-tone] { color: var(--tone); }
-.poster g[data-active] g[data-tone] { color: var(--scene-active); }
-.poster g[data-kind='nav'] polygon { stroke: var(--scene-edge); stroke-opacity: 0.55; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.face-top { fill: currentColor; }
-.face-front { fill: color-mix(in srgb, currentColor 78%, black); }
-.face-side { fill: color-mix(in srgb, currentColor 58%, black); }
-.poster .glass { fill: var(--scene-glass); fill-opacity: 0.07; stroke: var(--scene-glass); stroke-opacity: 0.85; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.poster .glass-line { stroke: var(--scene-glass); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-.poster g[data-kind='spool'][data-lit] polygon { stroke: var(--scene-active); stroke-opacity: 0.9; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.poster .floor-line { stroke: var(--scene-floor-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.poster g[data-tone] {
+  color: var(--tone);
+}
+.poster g[data-active] g[data-tone] {
+  color: var(--scene-active);
+}
+.poster g[data-kind='nav'] polygon {
+  stroke: var(--scene-edge);
+  stroke-opacity: 0.55;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.face-top {
+  fill: currentColor;
+}
+.face-front {
+  fill: color-mix(in srgb, currentColor 78%, black);
+}
+.face-side {
+  fill: color-mix(in srgb, currentColor 58%, black);
+}
+.poster .glass {
+  fill: var(--scene-glass);
+  fill-opacity: 0.07;
+  stroke: var(--scene-glass);
+  stroke-opacity: 0.85;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.poster .glass-line {
+  stroke: var(--scene-glass);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.poster g[data-kind='spool'][data-lit] polygon {
+  stroke: var(--scene-active);
+  stroke-opacity: 0.9;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.poster .floor-line {
+  stroke: var(--scene-floor-grid);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}

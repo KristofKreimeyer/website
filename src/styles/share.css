@@ -1,11 +1,29 @@
 /* Teilen-Schild: unsichtbarer Button über dem Voxel-Schild an der linken Wand (Fläche und Umriss aus der Projektion, wie bei den Objekten). */
-.share-layer { grid-area: stage; position: relative; aspect-ratio: var(--ww) / var(--wh); container-type: size; pointer-events: none; z-index: 3; }
-.share-layer[data-hidden] { visibility: hidden; }
-@media (min-width: 52rem) { .share-layer { position: absolute; inset: 0; aspect-ratio: auto; } }
+.share-layer {
+  grid-area: stage;
+  position: relative;
+  aspect-ratio: var(--ww) / var(--wh);
+  container-type: size;
+  pointer-events: none;
+  z-index: 3;
+}
+.share-layer[data-hidden] {
+  visibility: hidden;
+}
+@media (min-width: 52rem) {
+  .share-layer {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}
 .share {
   --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
-  position: absolute; left: calc(50% + var(--sx) * var(--u)); top: calc(50% + var(--sy) * var(--u));
-  width: max(calc(var(--sw) * var(--u)), 2.75rem); height: max(calc(var(--sh) * var(--u)), 2.75rem);
+  position: absolute;
+  left: calc(50% + var(--sx) * var(--u));
+  top: calc(50% + var(--sy) * var(--u));
+  width: max(calc(var(--sw) * var(--u)), 2.75rem);
+  height: max(calc(var(--sh) * var(--u)), 2.75rem);
   transform: translate(-50%, -50%);
 }
 .share-btn {
@@ -21,7 +39,9 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.share:has(.share-btn:focus-visible) .share-ring { display: block; }
+.share:has(.share-btn:focus-visible) .share-ring {
+  display: block;
+}
 .share-toast {
   position: absolute;
   left: 50%;
@@ -42,9 +62,24 @@
   opacity: 0;
   visibility: hidden;
 }
-.share-toast[data-show] { opacity: 1; visibility: visible; }
-@media (prefers-reduced-motion: no-preference) {
-  .share-toast { transition: opacity 160ms ease-out, visibility 0s linear 160ms; }
-  .share-toast[data-show] { transition-delay: 0s; }
+.share-toast[data-show] {
+  opacity: 1;
+  visibility: visible;
 }
-@media (forced-colors: active) { .share-toast { background: Canvas; color: CanvasText; border-color: CanvasText; } }
+@media (prefers-reduced-motion: no-preference) {
+  .share-toast {
+    transition:
+      opacity 160ms ease-out,
+      visibility 0s linear 160ms;
+  }
+  .share-toast[data-show] {
+    transition-delay: 0s;
+  }
+}
+@media (forced-colors: active) {
+  .share-toast {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+}

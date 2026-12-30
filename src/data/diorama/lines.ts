@@ -10,10 +10,27 @@ export function wallLines(step = 0.4): Array<[Vec3, Vec3]> {
     return Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
   };
   for (const y of span(0, h)) {
-    lines.push([[x0, y, z0], [x0, y, z1]], [[x0, y, z0], [x1, y, z0]]);
+    lines.push(
+      [
+        [x0, y, z0],
+        [x0, y, z1],
+      ],
+      [
+        [x0, y, z0],
+        [x1, y, z0],
+      ],
+    );
   }
-  for (const z of span(z0, z1)) lines.push([[x0, 0, z], [x0, h, z]]);
-  for (const x of span(x0, x1)) lines.push([[x, 0, z0], [x, h, z0]]);
+  for (const z of span(z0, z1))
+    lines.push([
+      [x0, 0, z],
+      [x0, h, z],
+    ]);
+  for (const x of span(x0, x1))
+    lines.push([
+      [x, 0, z0],
+      [x, h, z0],
+    ]);
   return lines;
 }
 

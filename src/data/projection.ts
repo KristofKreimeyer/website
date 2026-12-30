@@ -54,7 +54,6 @@ export function wallStyle(w: WallPlacement): Record<string, string | number> {
 export const spoolScreens = (): Array<[number, number]> => SPOOLS.map((s) => projectPoint(s.front));
 export const shelfScreenCenter = (): [number, number] => projectPoint(SHELF_CENTER);
 
-
 /** Klickfläche eines Navigationsobjekts im Bild: Mittelpunkt und Größe in Welteinheiten, Umriss als clip-path (konvexe Hülle). */
 export interface ObjectHit {
   readonly id: NavId;
@@ -92,9 +91,13 @@ export function objectHit(id: NavId, padding: number): ObjectHit {
 
 /** Klickfläche für beliebige Quader (z. B. das Teilen-Schild). */
 export function boxesHit(boxes: readonly Box[], padding: number): Omit<ObjectHit, 'id'> {
-  const { at: [x, y, z], size: [w, h, d] }: Box = hitbox(boxes, padding);
+  const {
+    at: [x, y, z],
+    size: [w, h, d],
+  }: Box = hitbox(boxes, padding);
   const corners: P[] = [];
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) corners.push(projectPoint([x + (sx * w) / 2, y + (sy * h) / 2, z + (sz * d) / 2]));
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) for (const sz of [-1, 1]) corners.push(projectPoint([x + (sx * w) / 2, y + (sy * h) / 2, z + (sz * d) / 2]));
   const xs = corners.map((c) => c[0]);
   const ys = corners.map((c) => c[1]);
   const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];

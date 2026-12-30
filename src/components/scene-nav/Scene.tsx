@@ -72,7 +72,17 @@ export default function Scene({ activeId, lift, shareActive, spoolActive, spoolH
         <Ambient animate={animate} />
         <Glass colors={colors} />
         {SPOOLS.map((spool, i) => (
-          <Spool key={spool.id} spool={spool} index={i} colors={colors} active={i === spoolActive} hover={i === spoolHover} animate={animate} pulse={pulse && animate} onPulseDone={onPulseDone} />
+          <Spool
+            key={spool.id}
+            spool={spool}
+            index={i}
+            colors={colors}
+            active={i === spoolActive}
+            hover={i === spoolHover}
+            animate={animate}
+            pulse={pulse && animate}
+            onPulseDone={onPulseDone}
+          />
         ))}
         {PARTS.map((part, index) => {
           const { id } = part;
@@ -82,13 +92,11 @@ export default function Scene({ activeId, lift, shareActive, spoolActive, spoolH
               {/* Klick und Hover liegen als echte Links im DOM über der Szene (SceneNav), nicht hier. */}
               <Lift offset={part.liftBy ?? [0, lift, 0]} active={isActive} smooth={animate}>
                 <Animated anim={part.anim} animate={animate}>
-                {part.smooth ? (
-                  part.boxes.map((box, i) => (
-                    <Block key={i} box={box} color={colors.tone[box.tone ?? part.tone]} glow={0} edge={null} />
-                  ))
-                ) : (
-                  <VoxelPart voxels={voxels[index] ?? []} colors={colors} active={isActive} animate={animate} smooth={animate} />
-                )}
+                  {part.smooth ? (
+                    part.boxes.map((box, i) => <Block key={i} box={box} color={colors.tone[box.tone ?? part.tone]} glow={0} edge={null} />)
+                  ) : (
+                    <VoxelPart voxels={voxels[index] ?? []} colors={colors} active={isActive} animate={animate} smooth={animate} />
+                  )}
                 </Animated>
               </Lift>
             </group>
@@ -98,4 +106,3 @@ export default function Scene({ activeId, lift, shareActive, spoolActive, spoolH
     </Canvas>
   );
 }
-

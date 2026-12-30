@@ -23,7 +23,10 @@ export const ABOUT: Readonly<Record<Locale, PageContent>> = {
         heading: 'Schwerpunkte',
         kind: 'timeline',
         rows: [
-          { when: 'Barrierefreiheit', text: 'WCAG 2.2 AA, Tastaturbedienung, Fokusführung, verständliche Namen für Screenreader, Kontrast und reduzierte Bewegung.' },
+          {
+            when: 'Barrierefreiheit',
+            text: 'WCAG 2.2 AA, Tastaturbedienung, Fokusführung, verständliche Namen für Screenreader, Kontrast und reduzierte Bewegung.',
+          },
           { when: 'React und TypeScript', text: 'Typsichere Komponenten ohne any, klare Schnittstellen und wiederverwendbare Bausteine.' },
           { when: 'Architektur', text: 'Statische Seiten mit Astro, interaktive Inseln mit React, Design-Tokens statt Einzelwerten.' },
           { when: 'Performance', text: 'Kleine Bundles, schwere Teile erst bei Bedarf laden, stabile Layouts ohne Sprünge.' },

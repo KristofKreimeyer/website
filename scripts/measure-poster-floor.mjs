@@ -13,24 +13,39 @@ import { PALETTES } from '../src/data/palettes.ts';
 const URL = process.argv[2] ?? 'http://localhost:4399/';
 const VIEW = { width: 1440, height: 900 };
 // Dielen-Punkte ohne Teppich/Möbel (Bildschirmpixel bei 1440×900), jeweils Mittel über 9×9 Pixel.
-const POINTS = [[450, 640], [520, 610], [800, 760], [760, 720], [850, 700], [600, 740]];
+const POINTS = [
+  [450, 640],
+  [520, 610],
+  [800, 760],
+  [760, 720],
+  [850, 700],
+  [600, 740],
+];
 const lum = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
 
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const decoder = await (await browser.newContext()).newPage();
 await decoder.goto('about:blank');
-const read = (b64) => decoder.evaluate(async ({ b64, POINTS }) => {
-  const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-  const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-  ctx.drawImage(bitmap, 0, 0);
-  return POINTS.map(([x, y]) => {
-    const d = ctx.getImageData(x - 4, y - 4, 9, 9).data;
-    const s = [0, 0, 0];
-    for (let i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
-    return s.map((v) => v / (d.length / 4));
-  });
-}, { b64, POINTS });
+const read = (b64) =>
+  decoder.evaluate(
+    async ({ b64, POINTS }) => {
+      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+      return POINTS.map(([x, y]) => {
+        const d = ctx.getImageData(x - 4, y - 4, 9, 9).data;
+        const s = [0, 0, 0];
+        for (let i = 0; i < d.length; i += 4) {
+          s[0] += d[i];
+          s[1] += d[i + 1];
+          s[2] += d[i + 2];
+        }
+        return s.map((v) => v / (d.length / 4));
+      });
+    },
+    { b64, POINTS },
+  );
 
 console.log('Palette'.padEnd(18), 'Faktor (Mittel)', ' Streuung');
 for (const palette of PALETTES) {

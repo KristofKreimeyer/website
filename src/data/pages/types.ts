@@ -5,9 +5,18 @@ import type { Locale, NavId } from '../nav';
  * Inline-Links: `[Text](https://…)` oder `[Text](nav:projects)` für interne Seiten.
  */
 export type Section =
-  | { readonly heading: string; readonly kind: 'text'; readonly paragraphs: readonly string[]; readonly link?: { readonly label: string; readonly href: string } }
+  | {
+      readonly heading: string;
+      readonly kind: 'text';
+      readonly paragraphs: readonly string[];
+      readonly link?: { readonly label: string; readonly href: string };
+    }
   | { readonly heading: string; readonly kind: 'timeline'; readonly rows: readonly { readonly when: string; readonly text: string }[] }
-  | { readonly heading: string; readonly kind: 'list'; readonly items: readonly { readonly title: string; readonly meta: string; readonly text: string; readonly href?: string }[] };
+  | {
+      readonly heading: string;
+      readonly kind: 'list';
+      readonly items: readonly { readonly title: string; readonly meta: string; readonly text: string; readonly href?: string }[];
+    };
 
 export interface PageContent {
   readonly path: string;

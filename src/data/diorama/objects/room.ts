@@ -30,24 +30,28 @@ function rug([cx, , cz]: Vec3, s: number): Box[] {
     layer(0.055, 2.0, 1.0, 'rugAccent'),
     layer(0.065, 1.7, 0.7, 'rugLight'),
     layer(0.075, 0.9, 0.3),
-    corner(-1.15, -0.7), corner(1.15, -0.7), corner(-1.15, 0.7), corner(1.15, 0.7),
+    corner(-1.15, -0.7),
+    corner(1.15, -0.7),
+    corner(-1.15, 0.7),
+    corner(1.15, 0.7),
   ];
 }
 
 /** Erdblock, Dielenboden und Teppich (hinterste Schicht). */
 export const ROOM_PARTS: readonly Source[] = [
-  { id: null, smooth: true, tone: 'dirt', boxes: [box([(BOUNDS.x0 + BOUNDS.x1) / 2, -0.375, (BOUNDS.z0 + BOUNDS.z1) / 2], [BOUNDS.x1 - BOUNDS.x0, 0.55, BOUNDS.z1 - BOUNDS.z0])] },
+  {
+    id: null,
+    smooth: true,
+    tone: 'dirt',
+    boxes: [box([(BOUNDS.x0 + BOUNDS.x1) / 2, -0.375, (BOUNDS.z0 + BOUNDS.z1) / 2], [BOUNDS.x1 - BOUNDS.x0, 0.55, BOUNDS.z1 - BOUNDS.z0])],
+  },
   { id: null, smooth: true, tone: 'plank', boxes: planks() },
   { id: null, smooth: true, tone: 'rug', boxes: rug(RUG_CENTER, 1.35) },
 ];
 
 /** Bücherstapel auf dem Boden vorn (rein dekorativ). */
 export const FLOOR_BOOKS: Source = {
-    id: null,
-    tone: 'book',
-    boxes: [
-      box([0.3, 0.05, 4.2], [0.5, 0.1, 0.36]),
-      box([0.32, 0.14, 4.2], [0.44, 0.08, 0.32], 'accent'),
-      box([0.28, 0.21, 4.2], [0.4, 0.06, 0.3], 'cream'),
-    ],
-  };
+  id: null,
+  tone: 'book',
+  boxes: [box([0.3, 0.05, 4.2], [0.5, 0.1, 0.36]), box([0.32, 0.14, 4.2], [0.44, 0.08, 0.32], 'accent'), box([0.28, 0.21, 4.2], [0.4, 0.06, 0.3], 'cream')],
+};
