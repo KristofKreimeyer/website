@@ -1,6 +1,7 @@
+import { SITE } from './site';
 import type { Locale, NavId } from './nav';
 
-export const SITE_NAME = 'Kristof Kreimeyer';
+const SITE_NAME = SITE.name;
 
 export interface JsonLdInput {
   locale: Locale;
@@ -29,8 +30,8 @@ export function buildJsonLd({ locale, title, description, current, notFound, abs
             jobTitle: 'Frontend Developer',
             knowsAbout: ['Web accessibility', 'WCAG 2.2', 'React', 'TypeScript', 'Frontend development', 'Web performance'],
             knowsLanguage: ['de', 'en'],
-            email: 'mailto:kontakt@kristof-kreimeyer.de',
-            sameAs: ['https://www.linkedin.com/in/kristof-kreimeyer', 'https://github.com/KristofKreimeyer'],
+            email: `mailto:${SITE.email}`,
+            sameAs: [SITE.linkedin, SITE.github],
           },
           {
             '@type': 'WebSite',
@@ -44,23 +45,23 @@ export function buildJsonLd({ locale, title, description, current, notFound, abs
             ? [
                 {
                   '@type': 'SoftwareSourceCode',
-                  '@id': 'https://github.com/KristofKreimeyer/console',
+                  '@id': SITE.repos.console,
                   name: 'Console',
                   description: de
                     ? 'Frühere Version dieser Website: ein Portfolio als Terminal.'
                     : 'Previous version of this website: a portfolio built as a terminal.',
-                  codeRepository: 'https://github.com/KristofKreimeyer/console',
+                  codeRepository: SITE.repos.console,
                   programmingLanguage: ['TypeScript', 'CSS'],
                   author: { '@id': `${siteUrl}#person` },
                 },
                 {
                   '@type': 'SoftwareSourceCode',
-                  '@id': 'https://github.com/KristofKreimeyer/basketball',
+                  '@id': SITE.repos.basketball,
                   name: de ? 'Basketball-Managerspiel' : 'Basketball manager game',
                   description: de
                     ? 'Browserspiel in Entwicklung: Basketball-Manager mit Spielsimulation, live übertragen per WebSocket über Cloudflare Workers und Durable Objects.'
                     : 'Browser game in development: a basketball manager with a match simulation, streamed live over WebSocket via Cloudflare Workers and Durable Objects.',
-                  codeRepository: 'https://github.com/KristofKreimeyer/basketball',
+                  codeRepository: SITE.repos.basketball,
                   programmingLanguage: ['TypeScript', 'HTML'],
                   runtimePlatform: 'Cloudflare Workers',
                   author: { '@id': `${siteUrl}#person` },

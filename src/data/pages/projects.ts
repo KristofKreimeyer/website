@@ -1,3 +1,4 @@
+import { SITE } from '../site';
 import type { Locale } from '../nav';
 import type { PageContent } from './types';
 
@@ -27,7 +28,7 @@ export const PROJECTS: Readonly<Record<Locale, PageContent>> = {
             title: 'Basketball-Managerspiel',
             meta: 'TypeScript, Cloudflare Workers, Durable Objects, WebSocket',
             text: 'Ein Browserspiel: ein Managerspiel für Basketball im Stil bekannter Fußballmanager, noch in Entwicklung. Geplant sind ein Ligasystem mit Auf- und Abstieg, Jugendförderung und die Verwaltung der Infrastruktur. Bisher gibt es eine Spielsimulation, die jedes Spiel aus einem Startwert nachvollziehbar berechnet, mit Ballbesitzphasen, Fouls und FIBA-Zeitregeln sowie Taktik und Wechseln während des Spiels. Jedes Spiel läuft live in einem eigenen Durable Object auf Cloudflare Workers und wird per WebSocket an den Browser übertragen. Liga, Jugend und Gebäude wie Stadion oder Trainingszentrum sind bisher im Datenmodell (SQLite-Schema) angelegt.',
-            href: 'https://github.com/KristofKreimeyer/basketball',
+            href: SITE.repos.basketball,
           },
         ],
       },
@@ -39,7 +40,7 @@ export const PROJECTS: Readonly<Record<Locale, PageContent>> = {
             title: 'Console',
             meta: 'React, TypeScript, Vite, Tailwind CSS',
             text: 'Idee: Das Portfolio ist kein Menü, sondern ein Terminal, das man mit Befehlen bedient. Umsetzung: Befehle wie help, ls, cat, theme, skills und projects führen durch Projekte, Texte und Fähigkeiten, die als JSON-Dateien vorliegen. Dazu kommen ein virtuelles Dateisystem, das im Browser gespeichert wird, über 200 Farbthemen, ein Bildschirmschoner und ein Sprachwechsel zwischen Deutsch und Englisch. Ergebnis: ein Portfolio, das sich wie ein Terminal anfühlt und barrierefrei gestaltet ist. Der Quellcode liegt öffentlich auf GitHub.',
-            href: 'https://github.com/KristofKreimeyer/console',
+            href: SITE.repos.console,
           },
         ],
       },
@@ -80,7 +81,7 @@ export const PROJECTS: Readonly<Record<Locale, PageContent>> = {
             title: 'Basketball manager game',
             meta: 'TypeScript, Cloudflare Workers, Durable Objects, WebSocket',
             text: 'A browser game: a basketball management game in the style of well-known football managers, still in development. Planned are a league system with promotion and relegation, youth development and management of the infrastructure. So far there is a match simulation that reproducibly calculates every game from a seed, with possession phases, fouls and FIBA timing rules, plus tactics and substitutions during the game. Each match runs live in its own Durable Object on Cloudflare Workers and is streamed to the browser over WebSocket. League, youth and buildings such as the stadium or training centre exist so far in the data model (SQLite schema).',
-            href: 'https://github.com/KristofKreimeyer/basketball',
+            href: SITE.repos.basketball,
           },
         ],
       },
@@ -92,7 +93,7 @@ export const PROJECTS: Readonly<Record<Locale, PageContent>> = {
             title: 'Console',
             meta: 'React, TypeScript, Vite, Tailwind CSS',
             text: 'Idea: the portfolio is not a menu but a terminal operated with commands. Implementation: commands such as help, ls, cat, theme, skills and projects lead through projects, writing and skills, which are stored as JSON files. It adds a virtual file system saved in the browser, more than 200 colour themes, a screensaver and a language switch between German and English. Outcome: a portfolio that feels like a terminal and is designed to be accessible. The source code is public on GitHub.',
-            href: 'https://github.com/KristofKreimeyer/console',
+            href: SITE.repos.console,
           },
         ],
       },

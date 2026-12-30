@@ -1,3 +1,4 @@
+import { SITE } from '../site';
 import type { Locale } from '../nav';
 import type { PageContent } from './types';
 
@@ -19,9 +20,9 @@ export const CONTACT: Readonly<Record<Locale, PageContent>> = {
         heading: 'Kanäle',
         kind: 'timeline',
         rows: [
-          { when: 'E-Mail', text: '[kontakt@kristof-kreimeyer.de](mailto:kontakt@kristof-kreimeyer.de)' },
-          { when: 'LinkedIn', text: '[Kristof Kreimeyer auf LinkedIn](https://www.linkedin.com/in/kristof-kreimeyer)' },
-          { when: 'GitHub', text: '[KristofKreimeyer auf GitHub](https://github.com/KristofKreimeyer)' },
+          { when: 'E-Mail', text: `[${SITE.email}](mailto:${SITE.email})` },
+          { when: 'LinkedIn', text: `[Kristof Kreimeyer auf LinkedIn](${SITE.linkedin})` },
+          { when: 'GitHub', text: `[KristofKreimeyer auf GitHub](${SITE.github})` },
         ],
       },
     ],
@@ -43,9 +44,9 @@ export const CONTACT: Readonly<Record<Locale, PageContent>> = {
         heading: 'Channels',
         kind: 'timeline',
         rows: [
-          { when: 'Email', text: '[kontakt@kristof-kreimeyer.de](mailto:kontakt@kristof-kreimeyer.de)' },
-          { when: 'LinkedIn', text: '[Kristof Kreimeyer on LinkedIn](https://www.linkedin.com/in/kristof-kreimeyer)' },
-          { when: 'GitHub', text: '[KristofKreimeyer on GitHub](https://github.com/KristofKreimeyer)' },
+          { when: 'Email', text: `[${SITE.email}](mailto:${SITE.email})` },
+          { when: 'LinkedIn', text: `[Kristof Kreimeyer on LinkedIn](${SITE.linkedin})` },
+          { when: 'GitHub', text: `[KristofKreimeyer on GitHub](${SITE.github})` },
         ],
       },
     ],
