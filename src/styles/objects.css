@@ -1,0 +1,61 @@
+/* Hauptnavigation: unsichtbare, fokussierbare Links über den fünf Objekten der Szene (Fläche und Umriss aus der Projektion). */
+.objects {
+  z-index: 1;
+}
+.objects ul {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.obj {
+  left: calc(50% + var(--ox) * var(--u));
+  top: calc(50% + var(--oy) * var(--u));
+  width: max(calc(var(--ow) * var(--u)), var(--min, 2.75rem));
+  height: max(calc(var(--oh) * var(--u)), var(--min, 2.75rem));
+  transform: translate(-50%, -50%);
+  z-index: var(--oz);
+}
+.obj a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  clip-path: var(--clip);
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+.obj-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  display: none;
+}
+.obj:has(a:focus-visible) .obj-ring {
+  display: block;
+}
+.obj-ring polygon {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.obj-ring-under {
+  stroke: var(--color-bg);
+  stroke-width: 7px;
+}
+.obj-ring-line {
+  stroke: var(--color-focus);
+  stroke-width: 3px;
+}
+@media (forced-colors: active) {
+  .obj-ring-under {
+    stroke: Canvas;
+  }
+  .obj-ring-line {
+    stroke: Highlight;
+  }
+}

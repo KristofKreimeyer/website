@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../data/nav';
+import { PALETTES } from '../data/palettes';
+interface Props {
+  locale: Locale;
+  home: boolean;
+}
+const { locale, home } = Astro.props;
+const de = locale === 'de';
+---
+<details class:list={['palette', { 'palette--shelf': home }]} id="palette-picker">
+  <summary>
+    <span class="palette-swatches" aria-hidden="true"></span>
+    <span>{de ? 'Farbpalette' : 'Colour palette'}: <span class="palette-current"></span></span>
+  </summary>
+  <fieldset class="palette-panel">
+    <legend>{de ? 'Farbpalette wählen' : 'Choose a colour palette'}</legend>
+    {PALETTES.map((p) => (
+      <label class="palette-option">
+        <input type="radio" name="palette" value={p.id} data-name={p.name[locale]} />
+        <span class="palette-swatches" aria-hidden="true">
+          {[p.ui.bg, p.ui.glow, p.ui.link, p.ui.active].map((c) => <span style={`background:${c}`} />)}
+        </span>
+        <span class="palette-name">
+          {p.name[locale]}
+          {p.note && <small>{p.note[locale]}</small>}
+        </span>
+      </label>
+    ))}
+  </fieldset>
+</details>

@@ -1,0 +1,18 @@
+---
+import { DEFAULT_PALETTE, PALETTES } from '../../data/palettes';
+const ids = PALETTES.map((p) => p.id);
+---
+<script is:inline define:vars={{ ids, def: DEFAULT_PALETTE }}>
+  /* Vor dem ersten Paint: Palette wählen (?palette=…, gespeicherte Wahl, sonst Kontrastwunsch des Systems, sonst Standard). */
+  (() => {
+    let id = def;
+    try {
+      const q = new URLSearchParams(location.search).get('palette');
+      if (q && ids.includes(q)) localStorage.setItem('palette', q);
+      const stored = localStorage.getItem('palette');
+      if (stored && ids.includes(stored)) id = stored;
+      else if (matchMedia('(prefers-contrast: more)').matches) id = matchMedia('(prefers-color-scheme: light)').matches ? 'kontrast-hell' : 'kontrast-dunkel';
+    } catch (e) {}
+    document.documentElement.dataset.palette = id;
+  })();
+</script>

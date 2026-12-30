@@ -1,0 +1,21 @@
+/*
+ * Unsichtbare, fokussierbare Bedienflächen über der Szene (Objekt-Links, Filament-Regal, Teilen-Zeichen).
+ * Jede Schicht deckt die Bühne ab; `--u` ist eine Welteinheit in Pixeln, so liegen Flächen wie die Zeichnung.
+ * Position, Größe und Umriss der einzelnen Flächen stehen in objects.css, shelf.css und share.css.
+ */
+.objects,
+.shelf-layer,
+.share-layer {
+  grid-area: stage;
+  position: relative;
+  aspect-ratio: var(--ww) / var(--wh);
+  container-type: size;
+  pointer-events: none;
+}
+.obj,
+.spool,
+.shelf-zoom,
+.share {
+  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
+  position: absolute;
+}

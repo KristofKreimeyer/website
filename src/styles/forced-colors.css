@@ -1,0 +1,28 @@
+@media (forced-colors: active) {
+  .intro,
+  .intro h1,
+  .hint {
+    color: CanvasText;
+    text-shadow: none;
+  }
+  .poster .glass,
+  .poster .glass-line,
+  .poster .floor-line {
+    stroke: CanvasText;
+    fill: none;
+  }
+  body.home-page {
+    background: Canvas;
+  }
+  .poster polygon,
+  .poster g[data-kind='nav'] polygon {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .poster g[data-kind='nav'][data-active] polygon {
+    stroke: Highlight;
+    stroke-width: 3px;
+  }
+}

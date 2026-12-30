@@ -1,0 +1,53 @@
+---
+import { buildJsonLd } from '../../data/jsonld';
+import { homeFor, hrefFor, type Locale, type NavId } from '../../data/nav';
+import font400 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
+import font700 from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2?url';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  current?: NavId | undefined;
+  notFound: boolean;
+  description?: string | undefined;
+}
+
+const { locale, title, current, notFound, description } = Astro.props;
+const other: Locale = locale === 'de' ? 'en' : 'de';
+const path = (l: Locale) => (current ? hrefFor(current, l) : homeFor(l));
+const de = locale === 'de';
+/* Absolute URLs (canonical, hreflang, Open Graph) gibt es erst, wenn `site` in astro.config.mjs gesetzt ist. */
+const abs = (href: string) => (Astro.site ? new URL(href, Astro.site).href : undefined);
+const ogImage = notFound ? undefined : abs('/og-image.jpg');
+const ogAlt = de ? 'Isometrisches Voxel-Arbeitszimmer mit dem Schriftzug Kristof Kreimeyer, Portfolio' : 'Isometric voxel study room with the text Kristof Kreimeyer, portfolio';
+const jsonLd = buildJsonLd({ locale, title, description, current, notFound, abs, path });
+const canonical = notFound ? undefined : abs(path(locale));
+const alternates = notFound
+  ? []
+  : [
+      { lang: locale, href: abs(path(locale)) },
+      { lang: other, href: abs(path(other)) },
+      { lang: 'x-default', href: abs(path('de')) },
+    ].filter((a): a is { lang: string; href: string } => a.href !== undefined);
+---
+<title>{title}</title>
+<link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={font700} as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{description && <meta name="description" content={description} />}
+{!notFound && <meta property="og:type" content="website" />}
+{!notFound && <meta property="og:title" content={title} />}
+{!notFound && description && <meta property="og:description" content={description} />}
+{!notFound && <meta property="og:locale" content={locale === 'de' ? 'de_DE' : 'en_GB'} />}
+{!notFound && <meta property="og:locale:alternate" content={other === 'de' ? 'de_DE' : 'en_GB'} />}
+{canonical && <meta property="og:url" content={canonical} />}
+{!notFound && <meta name="twitter:card" content="summary_large_image" />}
+{ogImage && <meta property="og:image" content={ogImage} />}
+{ogImage && <meta property="og:image:width" content="1200" />}
+{ogImage && <meta property="og:image:height" content="630" />}
+{ogImage && <meta property="og:image:alt" content={ogAlt} />}
+{ogImage && <meta name="twitter:image" content={ogImage} />}
+{canonical && <link rel="canonical" href={canonical} />}
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}

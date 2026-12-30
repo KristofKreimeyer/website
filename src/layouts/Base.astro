@@ -1,0 +1,69 @@
+---
+import '@fontsource/atkinson-hyperlegible-next/400.css';
+import '@fontsource/atkinson-hyperlegible-next/700.css';
+import '../styles/global.css';
+import Loader from '../components/Loader.astro';
+import PalettePicker from '../components/PalettePicker.astro';
+import PalettePickerScript from '../components/PalettePickerScript.astro';
+import PaletteInit from '../components/head/PaletteInit.astro';
+import SceneGate from '../components/head/SceneGate.astro';
+import Seo from '../components/head/Seo.astro';
+import { homeFor, hrefFor, NAV_ITEMS, type Locale, type NavId } from '../data/nav';
+import { paletteCss } from '../data/palettes';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  current?: NavId;
+  notFound?: boolean;
+  home?: boolean;
+  description?: string;
+}
+
+const { locale, title, current, notFound = false, home = false, description } = Astro.props;
+const other: Locale = locale === 'de' ? 'en' : 'de';
+const path = (l: Locale) => (current ? hrefFor(current, l) : homeFor(l));
+const de = locale === 'de';
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Bewusst noch nicht indexieren; erst entfernen, wenn die Seite live gehen soll. */}
+    <meta name="robots" content="noindex" />
+    <style is:inline set:html={paletteCss()} />
+    <PaletteInit />
+    <SceneGate home={home} />
+    {/* Ohne JavaScript gibt es keine 3D-Szene: Poster zeigen. */}
+    <noscript set:html={'<style>.poster { opacity: 1 !important; }</style>'} />
+    <Seo locale={locale} title={title} current={current} notFound={notFound} description={description} />
+  </head>
+  <body class={home ? 'home-page' : undefined}>
+    {home && <Loader de={de} />}
+    <a class="skip-link" href="#content">{de ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+    <div class:list={['page', { 'page--home': home }]}>
+      <header class="site-header">
+        {current || notFound ? <a href={homeFor(locale)}>{de ? 'Startseite' : 'Home'}</a> : <span>Kristof Kreimeyer</span>}
+        {(current || notFound) && (
+          <nav aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
+            <ul>
+              {NAV_ITEMS.map(({ id, label }) => (
+                <li><a href={hrefFor(id, locale)} aria-current={id === current ? 'page' : undefined}>{label[locale]}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <div class="site-tools">
+          <PalettePicker locale={locale} home={home} />
+          <a href={path(other)} hreflang={other} lang={other}>{other === 'en' ? 'English' : 'Deutsch'}</a>
+        </div>
+        <p class="visually-hidden" role="status" id="palette-status"></p>
+      </header>
+      <main id="content">
+        <slot />
+      </main>
+    </div>
+    <PalettePickerScript de={de} />
+  </body>
+</html>

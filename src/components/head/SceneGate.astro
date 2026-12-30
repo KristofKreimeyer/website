@@ -1,0 +1,22 @@
+---
+import { DEFER_QUERY } from '../scene-nav/useCanRender3d';
+interface Props {
+  home: boolean;
+}
+const { home } = Astro.props;
+---
+<script is:inline define:vars={{ home, deferQuery: DEFER_QUERY }}>
+  /* Startseite: Inhalt bleibt unsichtbar (data-scene=loading), bis das erste 3D-Bild steht; dann erscheint alles zugleich (SceneNav setzt `ready`).
+     Ohne JavaScript wird das Attribut nie gesetzt. Langsames Gerät oder Netz: nach 4 s kommt alles mit dem Poster (siehe .poster in global.css). */
+  const root = document.documentElement;
+  /* Schmale/Touch-Geräte: Poster sofort sichtbar (kein Warten auf die 3D-Szene); sie wird später nachgeladen (useCanRender3d). */
+  const deferred = home && matchMedia(deferQuery).matches;
+  if (deferred) root.dataset.late = '';
+  else if (home) root.dataset.scene = 'loading';
+  setTimeout(() => {
+    root.dataset.late = '';
+    if (home) root.dataset.scene = 'ready';
+  }, 4000);
+  /* Zurück-Navigation aus dem bfcache: nie mit unsichtbarem Inhalt stehen bleiben. */
+  addEventListener('pageshow', (event) => { if (event.persisted && home) root.dataset.scene = 'ready'; });
+</script>
