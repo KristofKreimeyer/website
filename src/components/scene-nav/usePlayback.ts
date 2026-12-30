@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { readStorage } from '../../lib/storage';
 import { prefersSaveData } from './useCanRender3d';
 
 /** Zustände, die das Dauerzeichnen der Szene begrenzen: save-data, verdeckter Tab und die gemerkte Pause (WCAG 2.2.2). */
@@ -9,11 +10,7 @@ export function usePlayback() {
 
   useEffect(() => {
     setSaveData(prefersSaveData());
-    try {
-      setPaused(localStorage.getItem('motion') === 'paused');
-    } catch {
-      /* Speicher gesperrt: ohne Merken weiter */
-    }
+    setPaused(readStorage('motion') === 'paused'); // gesperrter Speicher: ohne Merken weiter
     const sync = () => setTabVisible(!document.hidden);
     sync();
     document.addEventListener('visibilitychange', sync);

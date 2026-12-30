@@ -1,3 +1,4 @@
+import { readStorage, writeStorage } from '../../lib/storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Beim ersten Besuch pulsen die Spulen einmal, aber nur, wenn Bewegung erlaubt ist. */
@@ -7,12 +8,8 @@ export function useFirstVisitPulse(ready: boolean, animate: boolean) {
   useEffect(() => {
     if (pulsed.current || !ready || !animate) return;
     pulsed.current = true;
-    try {
-      if (localStorage.getItem('shelf-seen')) return;
-      localStorage.setItem('shelf-seen', '1');
-    } catch {
-      return;
-    }
+    if (readStorage('shelf-seen')) return;
+    if (!writeStorage('shelf-seen', '1')) return; // gesperrter Speicher: lieber kein Puls als bei jedem Besuch
     setPulse(true);
   }, [ready, animate]);
   const onPulseDone = useCallback(() => setPulse(false), []);

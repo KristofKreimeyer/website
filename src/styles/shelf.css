@@ -1,10 +1,5 @@
 /* Filament-Regal: Klickflächen über den gezeichneten Spulen (Radiogruppe mit echten Radio-Knöpfen). */
 .shelf-layer {
-  grid-area: stage;
-  position: relative;
-  aspect-ratio: var(--ww) / var(--wh);
-  container-type: size;
-  pointer-events: none;
   z-index: 2;
 }
 .shelf {
@@ -13,8 +8,6 @@
 }
 .spool,
 .shelf-zoom {
-  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
-  position: absolute;
   left: calc(50% + var(--sx) * var(--u));
   top: calc(50% + var(--sy) * var(--u));
   transform: translate(-50%, -50%);

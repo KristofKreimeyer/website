@@ -1,10 +1,5 @@
 /* Teilen-Schild: unsichtbarer Button über dem Voxel-Schild an der linken Wand (Fläche und Umriss aus der Projektion, wie bei den Objekten). */
 .share-layer {
-  grid-area: stage;
-  position: relative;
-  aspect-ratio: var(--ww) / var(--wh);
-  container-type: size;
-  pointer-events: none;
   z-index: 3;
 }
 .share-layer[data-hidden] {
@@ -18,8 +13,6 @@
   }
 }
 .share {
-  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
-  position: absolute;
   left: calc(50% + var(--sx) * var(--u));
   top: calc(50% + var(--sy) * var(--u));
   width: max(calc(var(--sw) * var(--u)), 2.75rem);

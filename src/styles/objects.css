@@ -1,10 +1,5 @@
 /* Hauptnavigation: unsichtbare, fokussierbare Links über den fünf Objekten der Szene (Fläche und Umriss aus der Projektion). */
 .objects {
-  grid-area: stage;
-  position: relative;
-  aspect-ratio: var(--ww) / var(--wh);
-  container-type: size;
-  pointer-events: none;
   z-index: 1;
 }
 .objects ul {
@@ -15,8 +10,6 @@
   list-style: none;
 }
 .obj {
-  --u: min(calc(100cqw / var(--ww)), calc(100cqh / var(--wh)));
-  position: absolute;
   left: calc(50% + var(--ox) * var(--u));
   top: calc(50% + var(--oy) * var(--u));
   width: max(calc(var(--ow) * var(--u)), var(--min, 2.75rem));

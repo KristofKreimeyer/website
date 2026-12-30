@@ -1,5 +1,6 @@
 import { hrefFor, NAV_ITEMS, type Locale, type NavId } from '../../data/nav';
 import type { useActiveNav } from './useActiveNav';
+import { hoverHandlers, keyboardFocusHandlers } from './pointerFocus';
 import { OBJECT_Z, OBJECTS, WORLD } from './layout';
 
 interface ObjectLinksProps {
@@ -44,14 +45,8 @@ export function ObjectLinks({ locale, activeId, setActive, open, hidden }: Objec
                   open(id);
                 }}
                 data-active={activeId === id || undefined}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== 'touch') setActive('hover', id);
-                }}
-                onPointerLeave={() => setActive('hover', null)}
-                onFocus={(event) => {
-                  if (event.currentTarget.matches(':focus-visible')) setActive('focus', id);
-                }}
-                onBlur={() => setActive('focus', null)}
+                {...hoverHandlers((on) => setActive('hover', on ? id : null))}
+                {...keyboardFocusHandlers((on) => setActive('focus', on ? id : null))}
               >
                 <span className="visually-hidden">{label[locale]}</span>
               </a>

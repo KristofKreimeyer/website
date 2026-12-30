@@ -1,3 +1,4 @@
+import { hoverHandlers, keyboardFocusHandlers } from './pointerFocus';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { homeFor, type Locale } from '../../data/nav';
 import { SHARE_BOXES, SHARE_LIFT } from '../../data/diorama';
@@ -143,23 +144,14 @@ export function ShareObject({ locale, title, hidden, onActive }: ShareObjectProp
           className="share-btn"
           aria-label={t.label}
           onClick={() => void activate()}
-          onPointerEnter={(event) => {
-            if (event.pointerType === 'touch') return;
-            hover.current = true;
+          {...hoverHandlers((on) => {
+            hover.current = on;
             sync();
-          }}
-          onPointerLeave={() => {
-            hover.current = false;
+          })}
+          {...keyboardFocusHandlers((on) => {
+            focus.current = on;
             sync();
-          }}
-          onFocus={(event) => {
-            focus.current = event.currentTarget.matches(':focus-visible');
-            sync();
-          }}
-          onBlur={() => {
-            focus.current = false;
-            sync();
-          }}
+          })}
         />
         {/* Rahmen in Form des Zeichens bei Tastaturfokus (wie bei den Objekten); bei Hover tritt das Zeichen in der Szene aus der Wand. */}
         <svg className="obj-ring share-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
